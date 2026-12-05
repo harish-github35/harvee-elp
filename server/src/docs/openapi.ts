@@ -3,6 +3,7 @@ import { registry } from './registry.js';
 // Each module registers its own paths on import.
 import '../modules/auth/auth.openapi.js';
 import '../modules/courses/course.openapi.js';
+import '../modules/enrollments/enrollment.openapi.js';
 
 export function generateOpenApiDocument() {
   return new OpenApiGeneratorV31(registry.definitions).generateDocument({

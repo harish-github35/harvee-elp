@@ -650,3 +650,16 @@ start step 4
 ````
 
 **Produced:** Course model (case-insensitive unique title), admin create/update/delete and status toggle, role-aware list and detail (students see enabled only), http(s)-only `thumbnailUrl` validation, OpenAPI entries, and 56 new tests.
+
+---
+
+## Step 5: Enrollment + course delete guard
+
+**Category:** `follow-up`
+**Prompt:**
+
+````text
+start step 5
+````
+
+**Produced:** Enrollment model (unique `(student, course)`), `POST /api/enrollments`, `GET /api/enrollments/me`, admin `GET /api/courses/:id/enrollments`, course delete returns 409 "disable it instead" when enrollments exist, OpenAPI entries, and 19 new tests.

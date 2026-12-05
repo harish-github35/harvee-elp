@@ -10,6 +10,7 @@ import { globalLimiter } from './middleware/rateLimit.js';
 import { requireJson } from './middleware/requireJson.js';
 import { createAuthRouter } from './modules/auth/auth.routes.js';
 import { createCourseRouter } from './modules/courses/course.routes.js';
+import { createEnrollmentRouter } from './modules/enrollments/enrollment.routes.js';
 
 export interface AppOptions {
   /** Global (300/15min) and login/register (10/15min) rate limits. Off by default so tests are not throttled. */
@@ -54,6 +55,7 @@ export function createApp(options: AppOptions = {}): Express {
   app.use('/api/auth', createAuthRouter({ rateLimit }));
 
   app.use('/api/courses', createCourseRouter());
+  app.use('/api', createEnrollmentRouter());
 
   extraRoutes?.(app);
 
