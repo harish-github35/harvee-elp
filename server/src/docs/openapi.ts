@@ -2,6 +2,7 @@ import { OpenApiGeneratorV31 } from '@asteasolutions/zod-to-openapi';
 import { registry } from './registry.js';
 // Each module registers its own paths on import.
 import '../modules/auth/auth.openapi.js';
+import '../modules/courses/course.openapi.js';
 
 export function generateOpenApiDocument() {
   return new OpenApiGeneratorV31(registry.definitions).generateDocument({

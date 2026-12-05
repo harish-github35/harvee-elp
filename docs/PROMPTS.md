@@ -637,3 +637,16 @@ start step 3
 ````
 
 **Produced:** User model, register/login/logout/me with httpOnly SameSite=Strict JWT cookie, `requireAuth`/`requireRole`, idempotent `npm run seed` admin, OpenAPI entries for the four auth routes, a test-DB helper, and 31 new tests.
+
+---
+
+## Step 4: Courses
+
+**Category:** `follow-up`
+**Prompt:**
+
+````text
+start step 4
+````
+
+**Produced:** Course model (case-insensitive unique title), admin create/update/delete and status toggle, role-aware list and detail (students see enabled only), http(s)-only `thumbnailUrl` validation, OpenAPI entries, and 56 new tests.
