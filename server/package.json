@@ -14,6 +14,8 @@
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "seed": "tsx --env-file=.env scripts/seed.ts",
+    "seed:demo": "tsx --env-file=.env scripts/seed-demo.ts",
+    "test:report": "tsx scripts/test-report.ts",
     "openapi:export": "tsx scripts/export-openapi.ts",
     "test": "vitest run"
   },

@@ -1,0 +1,423 @@
+
+ RUN  v5.1.2 C:/Users/ASUS/Desktop/harvee/harvee-elp/server
+
+ ✓ tests/results.test.ts > role matrix > anonymous 401; the wrong role 403 822ms
+ ✓ tests/results.test.ts > GET /api/attempts/me (results history) > lists my submitted results newest first, with scores 475ms
+ ✓ tests/results.test.ts > GET /api/attempts/me (results history) > does not include other students’ results or in-progress attempts 549ms
+ ✓ tests/results.test.ts > GET /api/attempts/me (results history) > paginates and rejects a bad query 504ms
+ ✓ tests/results.test.ts > GET /api/attempts/me (results history) > shows an expired attempt as an auto-submitted result (finalized on read) 546ms
+ ✓ tests/results.test.ts > GET /api/attempts/me (results history) > hides results of a disabled course and restores them on re-enable 556ms
+ ✓ tests/results.test.ts > GET /api/attempts/:id (review) > shows every question with the correct option, my choice and whether it was right 599ms
+ ✓ tests/results.test.ts > GET /api/attempts/:id (review) > is 409 while the attempt is still in progress (no correct answers before submitting) 607ms
+ ✓ tests/results.test.ts > GET /api/attempts/:id (review) > an expired attempt is finalized by the read, then reviewable 476ms
+ ✓ tests/results.test.ts > GET /api/attempts/:id (review) > another student’s attempt is 404 (never 403), unknown is 404, bad id is 400 486ms
+ ✓ tests/results.test.ts > GET /api/tests/:id/attempts (admin) > lists every student’s attempt on the test, with names and scores 451ms
+ ✓ tests/results.test.ts > GET /api/tests/:id/attempts (admin) > includes in-progress attempts (no score yet) and can filter by status 558ms
+ ✓ tests/results.test.ts > GET /api/tests/:id/attempts (admin) > finalizes expired attempts of ALL students before listing 468ms
+ ✓ tests/results.test.ts > GET /api/tests/:id/attempts (admin) > paginates; unknown test 404; bad id 400 518ms
+ ✓ tests/results.test.ts > progress on the admin enrolled-students list > has the exact numbers for the fixture 583ms
+ ✓ tests/results.test.ts > progress on the admin enrolled-students list > is per course: Ann has nothing submitted in course B 518ms
+ ✓ tests/results.test.ts > progress on the admin enrolled-students list > only counts active tests: deactivating T2 changes the ratio and the average 455ms
+ ✓ tests/results.test.ts > progress on the admin enrolled-students list > counts an expired attempt only once it is finalized (the list finalizes first) 427ms
+ ✓ tests/results.test.ts > GET /api/dashboard/me > shows enrolled courses with progress, totals and recent results (fixture numbers) 378ms
+ ✓ tests/results.test.ts > GET /api/dashboard/me > is empty-but-valid for a student with no enrollments 424ms
+ ✓ tests/results.test.ts > GET /api/dashboard/me > hides a disabled course and its results 378ms
+ ✓ tests/results.test.ts > GET /api/dashboard/me > finalizes this student’s expired attempts first, and leaves other students alone 444ms
+ ✓ tests/results.test.ts > GET /api/dashboard/me > shows only the 5 most recent results, newest first 724ms
+ ✓ tests/results.test.ts > GET /api/dashboard/admin > has the exact counts and the recent lists for the fixture 534ms
+ ✓ tests/results.test.ts > GET /api/dashboard/admin > counts an expired attempt only once it is finalized, and not one still inside the grace 449ms
+ ✓ tests/results.test.ts > GET /api/dashboard/admin > shows only the 10 most recent enrollments and submissions 598ms
+ ✓ tests/results.test.ts > GET /api/dashboard/admin > is zeroed and valid on an empty system 499ms
+ ✓ tests/taking.test.ts > role matrix > anonymous 401, admin 403 on every student route 313ms
+ ✓ tests/taking.test.ts > student test list > shows only active tests in enrolled, enabled courses, tagged by progress 463ms
+ ✓ tests/taking.test.ts > student test list > hides tests of a disabled course, and shows them again when re-enabled 309ms
+ ✓ tests/taking.test.ts > student test list > is empty when not enrolled, and only shows my own status 296ms
+ ✓ tests/taking.test.ts > student test list > paginates and rejects a bad query 319ms
+ ✓ tests/taking.test.ts > POST /api/tests/:id/start > is refused when not enrolled (403), the course is disabled, the test is inactive or unknown 227ms
+ ✓ tests/taking.test.ts > POST /api/tests/:id/start > creates the attempt with expiresAt = startedAt + duration, and returns serverNow 118ms
+ ✓ tests/taking.test.ts > POST /api/tests/:id/start > resumes the same attempt on a repeat call, with the saved answers and the same deadline 193ms
+ ✓ tests/taking.test.ts > POST /api/tests/:id/start > two starts at once leave one attempt 206ms
+ ✓ tests/taking.test.ts > POST /api/tests/:id/start > gives each student their own attempt 146ms
+ ✓ tests/taking.test.ts > POST /api/tests/:id/start > has no retakes: starting again after submitting is 409 196ms
+ ✓ tests/taking.test.ts > PUT /api/attempts/:id/answers (autosave) > saves an answer, and a changed answer replaces it 169ms
+ ✓ tests/taking.test.ts > PUT /api/attempts/:id/answers (autosave) > rejects ids that are not in this test, or an option from another question 181ms
+ ✓ tests/taking.test.ts > PUT /api/attempts/:id/answers (autosave) > is 404 on someone else’s attempt or an unknown one, 400 on a bad id 142ms
+ ✓ tests/taking.test.ts > PUT /api/attempts/:id/answers (autosave) > is allowed inside the 30s grace after the deadline, and 409 beyond it 126ms
+ ✓ tests/taking.test.ts > PUT /api/attempts/:id/answers (autosave) > is 409 once the attempt is submitted 140ms
+ ✓ tests/taking.test.ts > PUT /api/attempts/:id/answers (autosave) > keeps concurrent answers to different questions, and one row for the same question 166ms
+ ✓ tests/taking.test.ts > POST /api/attempts/:id/submit > scores on the server from the saved answers 154ms
+ ✓ tests/taking.test.ts > POST /api/attempts/:id/submit > merges a final answers payload over the saved ones 143ms
+ ✓ tests/taking.test.ts > POST /api/attempts/:id/submit > counts unanswered questions as wrong (0 of 3 with nothing saved) 157ms
+ ✓ tests/taking.test.ts > POST /api/attempts/:id/submit > a second submit is 409 and does not change the result 172ms
+ ✓ tests/taking.test.ts > POST /api/attempts/:id/submit > two submits at once: one 200, one 409 237ms
+ ✓ tests/taking.test.ts > POST /api/attempts/:id/submit > a submit racing with autosaves ends consistent: the stored score matches the stored answers 271ms
+ ✓ tests/taking.test.ts > POST /api/attempts/:id/submit > inside the grace the payload still counts and autoSubmitted is false 218ms
+ ✓ tests/taking.test.ts > POST /api/attempts/:id/submit > after the deadline + grace it does not fail: it ignores the payload and auto-submits (200) 289ms
+ ✓ tests/taking.test.ts > POST /api/attempts/:id/submit > a late submit ignores even an unknown-id payload, but still validates its shape 303ms
+ ✓ tests/taking.test.ts > POST /api/attempts/:id/submit > rejects unknown ids and duplicate questions with 400, leaving the attempt in progress 318ms
+ ✓ tests/taking.test.ts > POST /api/attempts/:id/submit > is 404 on someone else’s attempt, an unknown one, and 400 on a bad id 294ms
+ ✓ tests/taking.test.ts > leak guard: no student response before submission contains a correct answer > start, resume, autosave and the test list never expose correctOptionId 276ms
+ ✓ tests/taking.test.ts > leak guard: no student response before submission contains a correct answer > error responses before submission do not leak either 220ms
+ ✓ tests/taking.test.ts > leak guard: no student response before submission contains a correct answer > the stored attempt keeps no correct-answer field either 282ms
+ ✓ tests/tests-admin.test.ts > role matrix > anonymous gets 401 on post /api/courses/64b64b64b64b64b64b64b64b/tests 166ms
+ ✓ tests/tests-admin.test.ts > role matrix > anonymous gets 401 on get /api/courses/64b64b64b64b64b64b64b64b/tests 60ms
+ ✓ tests/tests-admin.test.ts > role matrix > anonymous gets 401 on get /api/tests/64b64b64b64b64b64b64b64b 56ms
+ ✓ tests/tests-admin.test.ts > role matrix > anonymous gets 401 on patch /api/tests/64b64b64b64b64b64b64b64b 72ms
+ ✓ tests/tests-admin.test.ts > role matrix > anonymous gets 401 on patch /api/tests/64b64b64b64b64b64b64b64b/active 83ms
+ ✓ tests/tests-admin.test.ts > role matrix > anonymous gets 401 on delete /api/tests/64b64b64b64b64b64b64b64b 65ms
+ ✓ tests/tests-admin.test.ts > role matrix > anonymous gets 401 on post /api/tests/64b64b64b64b64b64b64b64b/questions 63ms
+ ✓ tests/tests-admin.test.ts > role matrix > anonymous gets 401 on put /api/tests/64b64b64b64b64b64b64b64b/questions/64b64b64b64b64b64b64b64b 69ms
+ ✓ tests/tests-admin.test.ts > role matrix > anonymous gets 401 on delete /api/tests/64b64b64b64b64b64b64b64b/questions/64b64b64b64b64b64b64b64b 72ms
+ ✓ tests/tests-admin.test.ts > role matrix > a student gets 403 on post /api/courses/64b64b64b64b64b64b64b64b/tests 69ms
+ ✓ tests/tests-admin.test.ts > role matrix > a student gets 403 on get /api/courses/64b64b64b64b64b64b64b64b/tests 69ms
+ ✓ tests/tests-admin.test.ts > role matrix > a student gets 403 on get /api/tests/64b64b64b64b64b64b64b64b 86ms
+ ✓ tests/tests-admin.test.ts > role matrix > a student gets 403 on patch /api/tests/64b64b64b64b64b64b64b64b 76ms
+ ✓ tests/tests-admin.test.ts > role matrix > a student gets 403 on patch /api/tests/64b64b64b64b64b64b64b64b/active 66ms
+ ✓ tests/tests-admin.test.ts > role matrix > a student gets 403 on delete /api/tests/64b64b64b64b64b64b64b64b 70ms
+ ✓ tests/tests-admin.test.ts > role matrix > a student gets 403 on post /api/tests/64b64b64b64b64b64b64b64b/questions 79ms
+ ✓ tests/tests-admin.test.ts > role matrix > a student gets 403 on put /api/tests/64b64b64b64b64b64b64b64b/questions/64b64b64b64b64b64b64b64b 70ms
+ ✓ tests/tests-admin.test.ts > role matrix > a student gets 403 on delete /api/tests/64b64b64b64b64b64b64b64b/questions/64b64b64b64b64b64b64b64b 71ms
+ ✓ tests/tests-admin.test.ts > create and read > creates an inactive test with no questions 96ms
+ ✓ tests/tests-admin.test.ts > create and read > rejects duration 0 with 400 78ms
+ ✓ tests/tests-admin.test.ts > create and read > rejects duration 181 with 400 70ms
+ ✓ tests/tests-admin.test.ts > create and read > rejects fractional duration with 400 68ms
+ ✓ tests/tests-admin.test.ts > create and read > rejects string duration with 400 79ms
+ ✓ tests/tests-admin.test.ts > create and read > rejects missing title with 400 72ms
+ ✓ tests/tests-admin.test.ts > create and read > rejects blank title with 400 72ms
+ ✓ tests/tests-admin.test.ts > create and read > rejects isActive in body with 400 79ms
+ ✓ tests/tests-admin.test.ts > create and read > rejects questions in body with 400 84ms
+ ✓ tests/tests-admin.test.ts > create and read > rejects course in body with 400 69ms
+ ✓ tests/tests-admin.test.ts > create and read > accepts the duration boundaries 1 and 180 83ms
+ ✓ tests/tests-admin.test.ts > create and read > a title is unique within a course (any case) but can repeat across courses 116ms
+ ✓ tests/tests-admin.test.ts > create and read > unknown course is 404, bad id is 400 74ms
+ ✓ tests/tests-admin.test.ts > create and read > works for a disabled course (admins manage it) 84ms
+ ✓ tests/tests-admin.test.ts > create and read > lists a course’s tests with question counts, paginated, newest first 180ms
+ ✓ tests/tests-admin.test.ts > create and read > the detail includes questions with the correct option id (admin only) 110ms
+ ✓ tests/tests-admin.test.ts > create and read > detail: unknown 404, bad id 400 83ms
+ ✓ tests/tests-admin.test.ts > update > updates title and duration, keeps the rest 92ms
+ ✓ tests/tests-admin.test.ts > update > renaming onto a sibling’s title is 409; keeping its own title is fine 145ms
+ ✓ tests/tests-admin.test.ts > update > rejects an empty body, isActive / questions / course, and a bad duration 148ms
+ ✓ tests/tests-admin.test.ts > update > 404 for an unknown test 81ms
+ ✓ tests/tests-admin.test.ts > questions > adds a question; option ids are generated and the correct one is picked by index 127ms
+ ✓ tests/tests-admin.test.ts > questions > accepts 2 and 6 options 111ms
+ ✓ tests/tests-admin.test.ts > questions > rejects 1 option with 400 95ms
+ ✓ tests/tests-admin.test.ts > questions > rejects 7 options with 400 109ms
+ ✓ tests/tests-admin.test.ts > questions > rejects index out of range with 400 113ms
+ ✓ tests/tests-admin.test.ts > questions > rejects negative index with 400 128ms
+ ✓ tests/tests-admin.test.ts > questions > rejects fractional index with 400 112ms
+ ✓ tests/tests-admin.test.ts > questions > rejects missing index with 400 108ms
+ ✓ tests/tests-admin.test.ts > questions > rejects blank question text with 400 111ms
+ ✓ tests/tests-admin.test.ts > questions > rejects blank option text with 400 117ms
+ ✓ tests/tests-admin.test.ts > questions > rejects client-supplied correctOptionId with 400 105ms
+ ✓ tests/tests-admin.test.ts > questions > rejects option with an id with 400 64ms
+ ✓ tests/tests-admin.test.ts > questions > rejects unknown key with 400 52ms
+ ✓ tests/tests-admin.test.ts > questions > add: unknown test 404, bad id 400 47ms
+ ✓ tests/tests-admin.test.ts > questions > replaces a question: same id, new text/options, correct option follows the index 73ms
+ ✓ tests/tests-admin.test.ts > questions > replace: invalid body 400, unknown question 404, unknown test 404, bad ids 400 73ms
+ ✓ tests/tests-admin.test.ts > questions > deletes a question and leaves the others 86ms
+ ✓ tests/tests-admin.test.ts > questions > delete: unknown question 404, bad id 400 59ms
+ ✓ tests/tests-admin.test.ts > questions > two questions added at once are both kept 56ms
+ ✓ tests/tests-admin.test.ts > activation rule > cannot activate a test with 0 questions (409); it stays inactive 90ms
+ ✓ tests/tests-admin.test.ts > activation rule > activates once it has a question, and can be deactivated again 99ms
+ ✓ tests/tests-admin.test.ts > activation rule > deactivating an inactive empty test is fine 59ms
+ ✓ tests/tests-admin.test.ts > activation rule > cannot delete the last question of an active test (409), but can once it is inactive 155ms
+ ✓ tests/tests-admin.test.ts > activation rule > rejects a non-boolean or extra field, unknown test 404 66ms
+ ✓ tests/tests-admin.test.ts > question lock once an attempt exists > add, replace and delete all give 409 and change nothing 122ms
+ ✓ tests/tests-admin.test.ts > question lock once an attempt exists > title and duration can still be edited, and the test can still be deactivated 103ms
+ ✓ tests/tests-admin.test.ts > question lock once an attempt exists > an attempt on another test does not lock this one 64ms
+ ✓ tests/tests-admin.test.ts > delete > deletes a test with no attempts, along with its questions 112ms
+ ✓ tests/tests-admin.test.ts > delete > 409 when attempts exist; the test survives 66ms
+ ✓ tests/tests-admin.test.ts > delete > 400 for a bad id 39ms
+ ✓ tests/tests-admin.test.ts > course delete guard now counts tests > a course with a test (and no enrollments) gives 409 "disable it instead" 69ms
+ ✓ tests/tests-admin.test.ts > course delete guard now counts tests > once the test is deleted the course can be deleted 59ms
+ ✓ tests/injection.test.ts > NoSQL operator injection is rejected, never evaluated > login email as $ne -> 400 and no cookie 286ms
+ ✓ tests/injection.test.ts > NoSQL operator injection is rejected, never evaluated > login email as $gt -> 400 and no cookie 162ms
+ ✓ tests/injection.test.ts > NoSQL operator injection is rejected, never evaluated > login email as $regex -> 400 and no cookie 117ms
+ ✓ tests/injection.test.ts > NoSQL operator injection is rejected, never evaluated > login email as $where -> 400 and no cookie 142ms
+ ✓ tests/injection.test.ts > NoSQL operator injection is rejected, never evaluated > login email as $in -> 400 and no cookie 129ms
+ ✓ tests/injection.test.ts > NoSQL operator injection is rejected, never evaluated > login email as $or in an object -> 400 and no cookie 123ms
+ ✓ tests/injection.test.ts > NoSQL operator injection is rejected, never evaluated > login password as $ne -> 400 102ms
+ ✓ tests/injection.test.ts > NoSQL operator injection is rejected, never evaluated > login password as $gt -> 400 93ms
+ ✓ tests/injection.test.ts > NoSQL operator injection is rejected, never evaluated > login password as $regex -> 400 126ms
+ ✓ tests/injection.test.ts > NoSQL operator injection is rejected, never evaluated > login password as $where -> 400 118ms
+ ✓ tests/injection.test.ts > NoSQL operator injection is rejected, never evaluated > login password as $in -> 400 116ms
+ ✓ tests/injection.test.ts > NoSQL operator injection is rejected, never evaluated > login password as $or in an object -> 400 106ms
+ ✓ tests/injection.test.ts > NoSQL operator injection is rejected, never evaluated > classic SQL / JS-style strings in the email are just a wrong credential (401) 147ms
+ ✓ tests/injection.test.ts > NoSQL operator injection is rejected, never evaluated > register name/email/password as $ne -> 400 129ms
+ ✓ tests/injection.test.ts > NoSQL operator injection is rejected, never evaluated > register name/email/password as $gt -> 400 130ms
+ ✓ tests/injection.test.ts > NoSQL operator injection is rejected, never evaluated > register name/email/password as $regex -> 400 125ms
+ ✓ tests/injection.test.ts > NoSQL operator injection is rejected, never evaluated > register name/email/password as $where -> 400 165ms
+ ✓ tests/injection.test.ts > NoSQL operator injection is rejected, never evaluated > register name/email/password as $in -> 400 143ms
+ ✓ tests/injection.test.ts > NoSQL operator injection is rejected, never evaluated > register name/email/password as $or in an object -> 400 117ms
+ ✓ tests/injection.test.ts > NoSQL operator injection is rejected, never evaluated > course title as $ne -> 400 120ms
+ ✓ tests/injection.test.ts > NoSQL operator injection is rejected, never evaluated > course title as $gt -> 400 121ms
+ ✓ tests/injection.test.ts > NoSQL operator injection is rejected, never evaluated > course title as $regex -> 400 101ms
+ ✓ tests/injection.test.ts > NoSQL operator injection is rejected, never evaluated > course title as $where -> 400 101ms
+ ✓ tests/injection.test.ts > NoSQL operator injection is rejected, never evaluated > course title as $in -> 400 111ms
+ ✓ tests/injection.test.ts > NoSQL operator injection is rejected, never evaluated > course title as $or in an object -> 400 86ms
+ ✓ tests/injection.test.ts > NoSQL operator injection is rejected, never evaluated > operators in query strings are rejected 124ms
+ ✓ tests/injection.test.ts > NoSQL operator injection is rejected, never evaluated > operators in ids, enrollment and answer payloads are rejected 202ms
+ ✓ tests/injection.test.ts > NoSQL operator injection is rejected, never evaluated > path parameters that are not ObjectIds are 400 (no CastError, no 500) 212ms
+ ✓ tests/injection.test.ts > NoSQL operator injection is rejected, never evaluated > defence in depth: sanitizeFilter stops an operator that reaches a query anyway 104ms
+ ✓ tests/injection.test.ts > prototype pollution and mass assignment > __proto__ / constructor keys are rejected and Object.prototype is untouched 128ms
+ ✓ tests/injection.test.ts > prototype pollution and mass assignment > cannot create an admin, or set status / createdBy, through the public API 125ms
+ ✓ tests/injection.test.ts > stored text is data, not markup > a script tag in a title is stored verbatim and served as JSON with nosniff 91ms
+ ✓ tests/injection.test.ts > CSRF-style requests > a form post (no JSON content type) to a mutating route is refused and does nothing 111ms
+ ✓ tests/injection.test.ts > CSRF-style requests > the login form post is refused too 104ms
+ ✓ tests/injection.test.ts > no response ever exposes a password hash > across auth, course, enrollment and dashboard responses 284ms
+ ✓ tests/injection.test.ts > error handling > an unsupported method on a real path is a JSON 404, not an HTML page 96ms
+ ✓ tests/injection.test.ts > error handling > every error response uses the { error: { code, message } } shape 96ms
+ ✓ tests/courses.test.ts > role matrix > anonymous gets 401 on post /api/courses 166ms
+ ✓ tests/courses.test.ts > role matrix > anonymous gets 401 on patch /api/courses/64b64b64b64b64b64b64b64b 58ms
+ ✓ tests/courses.test.ts > role matrix > anonymous gets 401 on patch /api/courses/64b64b64b64b64b64b64b64b/status 54ms
+ ✓ tests/courses.test.ts > role matrix > anonymous gets 401 on delete /api/courses/64b64b64b64b64b64b64b64b 54ms
+ ✓ tests/courses.test.ts > role matrix > a student gets 403 on post /api/courses 56ms
+ ✓ tests/courses.test.ts > role matrix > a student gets 403 on patch /api/courses/64b64b64b64b64b64b64b64b 53ms
+ ✓ tests/courses.test.ts > role matrix > a student gets 403 on patch /api/courses/64b64b64b64b64b64b64b64b/status 44ms
+ ✓ tests/courses.test.ts > role matrix > a student gets 403 on delete /api/courses/64b64b64b64b64b64b64b64b 44ms
+ ✓ tests/courses.test.ts > role matrix > the catalogue needs a login 32ms
+ ✓ tests/courses.test.ts > create > creates an enabled course owned by the admin 35ms
+ ✓ tests/courses.test.ts > create > trims the title and works without a thumbnail 34ms
+ ✓ tests/courses.test.ts > create > a duplicate title gives 409, ignoring case and spaces 51ms
+ ✓ tests/courses.test.ts > create > two creates with the same title at once leave one course 54ms
+ ✓ tests/courses.test.ts > create > rejects missing title with 400 52ms
+ ✓ tests/courses.test.ts > create > rejects blank title with 400 57ms
+ ✓ tests/courses.test.ts > create > rejects title over 120 chars with 400 50ms
+ ✓ tests/courses.test.ts > create > rejects missing description with 400 47ms
+ ✓ tests/courses.test.ts > create > rejects status in body (mass assignment) with 400 37ms
+ ✓ tests/courses.test.ts > create > rejects createdBy in body (mass assignment) with 400 31ms
+ ✓ tests/courses.test.ts > create > rejects unknown key with 400 30ms
+ ✓ tests/courses.test.ts > create > rejects non-string title with 400 32ms
+ ✓ tests/courses.test.ts > thumbnailUrl validation > rejects "javascript:alert(1)" 32ms
+ ✓ tests/courses.test.ts > thumbnailUrl validation > rejects "JaVaScRiPt:alert(1)" 34ms
+ ✓ tests/courses.test.ts > thumbnailUrl validation > rejects "data:text/html,<script>alert(1)</script>" 31ms
+ ✓ tests/courses.test.ts > thumbnailUrl validation > rejects "ftp://example.com/a.png" 34ms
+ ✓ tests/courses.test.ts > thumbnailUrl validation > rejects "file:///etc/passwd" 32ms
+ ✓ tests/courses.test.ts > thumbnailUrl validation > rejects "//example.com/a.png" 32ms
+ ✓ tests/courses.test.ts > thumbnailUrl validation > rejects "not a url" 40ms
+ ✓ tests/courses.test.ts > thumbnailUrl validation > rejects "http://" 33ms
+ ✓ tests/courses.test.ts > thumbnailUrl validation > rejects "" 32ms
+ ✓ tests/courses.test.ts > thumbnailUrl validation > rejects "https://example.com/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa" 31ms
+ ✓ tests/courses.test.ts > thumbnailUrl validation > accepts http://example.com/a.png 30ms
+ ✓ tests/courses.test.ts > thumbnailUrl validation > accepts https://cdn.example.com/x/y.jpg?w=200 28ms
+ ✓ tests/courses.test.ts > thumbnailUrl validation > update also rejects javascript: and accepts null to clear 53ms
+ ✓ tests/courses.test.ts > list and detail > admin sees every course, students only enabled ones 67ms
+ ✓ tests/courses.test.ts > list and detail > students cannot reach disabled courses via the status filter 48ms
+ ✓ tests/courses.test.ts > list and detail > admin can filter by status 67ms
+ ✓ tests/courses.test.ts > list and detail > paginates, newest first 94ms
+ ✓ tests/courses.test.ts > list and detail > rejects bad query page=0 with 400 43ms
+ ✓ tests/courses.test.ts > list and detail > rejects bad query limit=101 with 400 42ms
+ ✓ tests/courses.test.ts > list and detail > rejects bad query limit=abc with 400 46ms
+ ✓ tests/courses.test.ts > list and detail > rejects bad query status=bogus with 400 56ms
+ ✓ tests/courses.test.ts > list and detail > rejects bad query status[$ne]=x with 400 51ms
+ ✓ tests/courses.test.ts > list and detail > rejects bad query evil=1 with 400 45ms
+ ✓ tests/courses.test.ts > list and detail > students get an allow-listed course (no status, createdBy, updatedAt) 66ms
+ ✓ tests/courses.test.ts > list and detail > admin detail includes status and createdBy 46ms
+ ✓ tests/courses.test.ts > list and detail > a disabled course is 404 for a student but 200 for the admin 64ms
+ ✓ tests/courses.test.ts > list and detail > an invalid id is 400 and an unknown id is 404 42ms
+ ✓ tests/courses.test.ts > update > updates only the fields sent 48ms
+ ✓ tests/courses.test.ts > update > renaming to an existing title (any case) gives 409; keeping its own title is fine 67ms
+ ✓ tests/courses.test.ts > update > rejects an empty body, status in the body and unknown keys 73ms
+ ✓ tests/courses.test.ts > update > 404 for an unknown course, 400 for a bad id 64ms
+ ✓ tests/courses.test.ts > status toggle > disable hides the course from the catalogue, enable brings it back 76ms
+ ✓ tests/courses.test.ts > status toggle > is idempotent, and rejects a bad status, extra keys and unknown courses 66ms
+ ✓ tests/courses.test.ts > delete > deletes a course, then it is gone 80ms
+ ✓ tests/courses.test.ts > delete > 400 for a bad id 35ms
+ ✓ tests/finalize.test.ts > finalizeExpired > scores the saved answers and marks the attempt submitted + autoSubmitted 387ms
+ ✓ tests/finalize.test.ts > finalizeExpired > leaves attempts that are still within the deadline or the 30s grace alone 172ms
+ ✓ tests/finalize.test.ts > finalizeExpired > is exact at the boundary: expiresAt + 30s < now 195ms
+ ✓ tests/finalize.test.ts > finalizeExpired > is scoped to one student when given a studentId, and covers all students otherwise 228ms
+ ✓ tests/finalize.test.ts > finalizeExpired > is idempotent: a second run changes nothing, and a submitted attempt is never touched 183ms
+ ✓ tests/finalize.test.ts > finalizeExpired > two runs at once finalize each attempt exactly once 180ms
+ ✓ tests/finalize.test.ts > finalizeExpired > an attempt with no saved answers scores 0 of 3 175ms
+ ✓ tests/finalize.test.ts > finalizeExpired runs before student reads > the test list shows an expired attempt as submitted, and only finalizes this student’s 225ms
+ ✓ tests/finalize.test.ts > finalizeExpired runs before student reads > start refuses (409, no retake) once the attempt has expired and been finalized 160ms
+ ✓ tests/finalize.test.ts > finalizeExpired runs before student reads > start inside the grace still resumes the in-progress attempt 192ms
+ ✓ tests/security.test.ts > security base > sets helmet headers and hides x-powered-by 47ms
+ ✓ tests/security.test.ts > security base > rejects a JSON body over 100kb 26ms
+ ✓ tests/security.test.ts > security base > rejects a non-JSON body on a mutating route 7ms
+ ✓ tests/security.test.ts > security base > enables mongoose sanitizeFilter 0ms
+ ✓ tests/security.test.ts > security base > rate limits login after 10 requests and answers 429 RATE_LIMITED 102ms
+ ✓ tests/security.test.ts > security base > does not count /api/auth/me against the login limit 78ms
+ ✓ tests/security.test.ts > security base > exempts autosave from the global limit, but not other routes 2118ms
+ ✓ tests/security.test.ts > security base > does not rate limit when the option is off (the default) 52ms
+ ✓ tests/enrollments.test.ts > POST /api/enrollments > enrolls the logged-in student; the student id comes from the cookie 223ms
+ ✓ tests/enrollments.test.ts > POST /api/enrollments > a student id in the body is rejected, so nobody can enroll someone else 123ms
+ ✓ tests/enrollments.test.ts > POST /api/enrollments > a duplicate enrollment gives 409 and leaves one row 130ms
+ ✓ tests/enrollments.test.ts > POST /api/enrollments > two enrolls at once leave exactly one row 89ms
+ ✓ tests/enrollments.test.ts > POST /api/enrollments > two different students can enroll in the same course 99ms
+ ✓ tests/enrollments.test.ts > POST /api/enrollments > a disabled course gives 404 (not 409, even for an existing enrollment) 106ms
+ ✓ tests/enrollments.test.ts > POST /api/enrollments > an unknown course is 404, a bad id or extra key is 400 97ms
+ ✓ tests/enrollments.test.ts > POST /api/enrollments > anonymous gets 401 and an admin gets 403 89ms
+ ✓ tests/enrollments.test.ts > GET /api/enrollments/me > lists my enabled courses, newest enrollment first, and nobody else’s 159ms
+ ✓ tests/enrollments.test.ts > GET /api/enrollments/me > a disabled course disappears from My Courses, but the enrollment stays and returns on re-enable 128ms
+ ✓ tests/enrollments.test.ts > GET /api/enrollments/me > exposes only the student course fields 90ms
+ ✓ tests/enrollments.test.ts > GET /api/enrollments/me > is empty for a new student; anonymous 401; admin 403 79ms
+ ✓ tests/enrollments.test.ts > GET /api/courses/:id/enrollments (admin) > lists the enrolled students with name and email only 123ms
+ ✓ tests/enrollments.test.ts > GET /api/courses/:id/enrollments (admin) > only lists students of that course, paginates, and works for a disabled course 159ms
+ ✓ tests/enrollments.test.ts > GET /api/courses/:id/enrollments (admin) > is empty for a course with nobody enrolled 81ms
+ ✓ tests/enrollments.test.ts > GET /api/courses/:id/enrollments (admin) > student 403, anonymous 401, unknown course 404, bad id or query 400 101ms
+ ✓ tests/enrollments.test.ts > DELETE /api/courses/:id guard > 409 "disable it instead" when the course has enrollments; the course survives 87ms
+ ✓ tests/enrollments.test.ts > DELETE /api/courses/:id guard > still 409 after the course is disabled 95ms
+ ✓ tests/enrollments.test.ts > DELETE /api/courses/:id guard > an empty course deletes, even when another course has enrollments 102ms
+ ✓ tests/role-matrix.test.ts > the access table covers the whole API > lists exactly the operations in the OpenAPI document 27ms
+ ✓ tests/role-matrix.test.ts > anonymous requests > GET /api/auth/me -> 401 UNAUTHENTICATED 9ms
+ ✓ tests/role-matrix.test.ts > anonymous requests > GET /api/courses -> 401 UNAUTHENTICATED 7ms
+ ✓ tests/role-matrix.test.ts > anonymous requests > GET /api/courses/{id} -> 401 UNAUTHENTICATED 8ms
+ ✓ tests/role-matrix.test.ts > anonymous requests > POST /api/courses -> 401 UNAUTHENTICATED 6ms
+ ✓ tests/role-matrix.test.ts > anonymous requests > PATCH /api/courses/{id} -> 401 UNAUTHENTICATED 6ms
+ ✓ tests/role-matrix.test.ts > anonymous requests > PATCH /api/courses/{id}/status -> 401 UNAUTHENTICATED 7ms
+ ✓ tests/role-matrix.test.ts > anonymous requests > DELETE /api/courses/{id} -> 401 UNAUTHENTICATED 8ms
+ ✓ tests/role-matrix.test.ts > anonymous requests > GET /api/courses/{id}/enrollments -> 401 UNAUTHENTICATED 10ms
+ ✓ tests/role-matrix.test.ts > anonymous requests > POST /api/courses/{id}/tests -> 401 UNAUTHENTICATED 8ms
+ ✓ tests/role-matrix.test.ts > anonymous requests > GET /api/courses/{id}/tests -> 401 UNAUTHENTICATED 10ms
+ ✓ tests/role-matrix.test.ts > anonymous requests > GET /api/tests/{id} -> 401 UNAUTHENTICATED 7ms
+ ✓ tests/role-matrix.test.ts > anonymous requests > PATCH /api/tests/{id} -> 401 UNAUTHENTICATED 7ms
+ ✓ tests/role-matrix.test.ts > anonymous requests > PATCH /api/tests/{id}/active -> 401 UNAUTHENTICATED 6ms
+ ✓ tests/role-matrix.test.ts > anonymous requests > DELETE /api/tests/{id} -> 401 UNAUTHENTICATED 7ms
+ ✓ tests/role-matrix.test.ts > anonymous requests > POST /api/tests/{id}/questions -> 401 UNAUTHENTICATED 7ms
+ ✓ tests/role-matrix.test.ts > anonymous requests > PUT /api/tests/{id}/questions/{questionId} -> 401 UNAUTHENTICATED 6ms
+ ✓ tests/role-matrix.test.ts > anonymous requests > DELETE /api/tests/{id}/questions/{questionId} -> 401 UNAUTHENTICATED 6ms
+ ✓ tests/role-matrix.test.ts > anonymous requests > GET /api/tests/{id}/attempts -> 401 UNAUTHENTICATED 7ms
+ ✓ tests/role-matrix.test.ts > anonymous requests > GET /api/dashboard/admin -> 401 UNAUTHENTICATED 6ms
+ ✓ tests/role-matrix.test.ts > anonymous requests > POST /api/enrollments -> 401 UNAUTHENTICATED 8ms
+ ✓ tests/role-matrix.test.ts > anonymous requests > GET /api/enrollments/me -> 401 UNAUTHENTICATED 7ms
+ ✓ tests/role-matrix.test.ts > anonymous requests > GET /api/tests -> 401 UNAUTHENTICATED 6ms
+ ✓ tests/role-matrix.test.ts > anonymous requests > POST /api/tests/{id}/start -> 401 UNAUTHENTICATED 5ms
+ ✓ tests/role-matrix.test.ts > anonymous requests > PUT /api/attempts/{id}/answers -> 401 UNAUTHENTICATED 5ms
+ ✓ tests/role-matrix.test.ts > anonymous requests > POST /api/attempts/{id}/submit -> 401 UNAUTHENTICATED 7ms
+ ✓ tests/role-matrix.test.ts > anonymous requests > GET /api/attempts/me -> 401 UNAUTHENTICATED 5ms
+ ✓ tests/role-matrix.test.ts > anonymous requests > GET /api/attempts/{id} -> 401 UNAUTHENTICATED 5ms
+ ✓ tests/role-matrix.test.ts > anonymous requests > GET /api/dashboard/me -> 401 UNAUTHENTICATED 6ms
+ ✓ tests/role-matrix.test.ts > anonymous requests > GET /api/health is reachable without a login 6ms
+ ✓ tests/role-matrix.test.ts > anonymous requests > POST /api/auth/register is reachable without a login 7ms
+ ✓ tests/role-matrix.test.ts > anonymous requests > POST /api/auth/login is reachable without a login 6ms
+ ✓ tests/role-matrix.test.ts > anonymous requests > POST /api/auth/logout is reachable without a login 5ms
+ ✓ tests/role-matrix.test.ts > a student > POST /api/courses -> 403 FORBIDDEN 12ms
+ ✓ tests/role-matrix.test.ts > a student > PATCH /api/courses/{id} -> 403 FORBIDDEN 8ms
+ ✓ tests/role-matrix.test.ts > a student > PATCH /api/courses/{id}/status -> 403 FORBIDDEN 10ms
+ ✓ tests/role-matrix.test.ts > a student > DELETE /api/courses/{id} -> 403 FORBIDDEN 9ms
+ ✓ tests/role-matrix.test.ts > a student > GET /api/courses/{id}/enrollments -> 403 FORBIDDEN 9ms
+ ✓ tests/role-matrix.test.ts > a student > POST /api/courses/{id}/tests -> 403 FORBIDDEN 9ms
+ ✓ tests/role-matrix.test.ts > a student > GET /api/courses/{id}/tests -> 403 FORBIDDEN 11ms
+ ✓ tests/role-matrix.test.ts > a student > GET /api/tests/{id} -> 403 FORBIDDEN 11ms
+ ✓ tests/role-matrix.test.ts > a student > PATCH /api/tests/{id} -> 403 FORBIDDEN 8ms
+ ✓ tests/role-matrix.test.ts > a student > PATCH /api/tests/{id}/active -> 403 FORBIDDEN 9ms
+ ✓ tests/role-matrix.test.ts > a student > DELETE /api/tests/{id} -> 403 FORBIDDEN 9ms
+ ✓ tests/role-matrix.test.ts > a student > POST /api/tests/{id}/questions -> 403 FORBIDDEN 9ms
+ ✓ tests/role-matrix.test.ts > a student > PUT /api/tests/{id}/questions/{questionId} -> 403 FORBIDDEN 8ms
+ ✓ tests/role-matrix.test.ts > a student > DELETE /api/tests/{id}/questions/{questionId} -> 403 FORBIDDEN 8ms
+ ✓ tests/role-matrix.test.ts > a student > GET /api/tests/{id}/attempts -> 403 FORBIDDEN 9ms
+ ✓ tests/role-matrix.test.ts > a student > GET /api/dashboard/admin -> 403 FORBIDDEN 8ms
+ ✓ tests/role-matrix.test.ts > a student > GET /api/auth/me is not blocked by the role check 9ms
+ ✓ tests/role-matrix.test.ts > a student > GET /api/courses is not blocked by the role check 18ms
+ ✓ tests/role-matrix.test.ts > a student > GET /api/courses/{id} is not blocked by the role check 13ms
+ ✓ tests/role-matrix.test.ts > a student > POST /api/enrollments is not blocked by the role check 11ms
+ ✓ tests/role-matrix.test.ts > a student > GET /api/enrollments/me is not blocked by the role check 16ms
+ ✓ tests/role-matrix.test.ts > a student > GET /api/tests is not blocked by the role check 26ms
+ ✓ tests/role-matrix.test.ts > a student > POST /api/tests/{id}/start is not blocked by the role check 15ms
+ ✓ tests/role-matrix.test.ts > a student > PUT /api/attempts/{id}/answers is not blocked by the role check 10ms
+ ✓ tests/role-matrix.test.ts > a student > POST /api/attempts/{id}/submit is not blocked by the role check 12ms
+ ✓ tests/role-matrix.test.ts > a student > GET /api/attempts/me is not blocked by the role check 23ms
+ ✓ tests/role-matrix.test.ts > a student > GET /api/attempts/{id} is not blocked by the role check 15ms
+ ✓ tests/role-matrix.test.ts > a student > GET /api/dashboard/me is not blocked by the role check 28ms
+ ✓ tests/role-matrix.test.ts > an admin > POST /api/enrollments -> 403 FORBIDDEN 7ms
+ ✓ tests/role-matrix.test.ts > an admin > GET /api/enrollments/me -> 403 FORBIDDEN 9ms
+ ✓ tests/role-matrix.test.ts > an admin > GET /api/tests -> 403 FORBIDDEN 7ms
+ ✓ tests/role-matrix.test.ts > an admin > POST /api/tests/{id}/start -> 403 FORBIDDEN 8ms
+ ✓ tests/role-matrix.test.ts > an admin > PUT /api/attempts/{id}/answers -> 403 FORBIDDEN 6ms
+ ✓ tests/role-matrix.test.ts > an admin > POST /api/attempts/{id}/submit -> 403 FORBIDDEN 7ms
+ ✓ tests/role-matrix.test.ts > an admin > GET /api/attempts/me -> 403 FORBIDDEN 8ms
+ ✓ tests/role-matrix.test.ts > an admin > GET /api/attempts/{id} -> 403 FORBIDDEN 8ms
+ ✓ tests/role-matrix.test.ts > an admin > GET /api/dashboard/me -> 403 FORBIDDEN 8ms
+ ✓ tests/role-matrix.test.ts > an admin > GET /api/auth/me is not blocked by the role check 9ms
+ ✓ tests/role-matrix.test.ts > an admin > GET /api/courses is not blocked by the role check 13ms
+ ✓ tests/role-matrix.test.ts > an admin > GET /api/courses/{id} is not blocked by the role check 11ms
+ ✓ tests/role-matrix.test.ts > an admin > POST /api/courses is not blocked by the role check 11ms
+ ✓ tests/role-matrix.test.ts > an admin > PATCH /api/courses/{id} is not blocked by the role check 12ms
+ ✓ tests/role-matrix.test.ts > an admin > PATCH /api/courses/{id}/status is not blocked by the role check 12ms
+ ✓ tests/role-matrix.test.ts > an admin > DELETE /api/courses/{id} is not blocked by the role check 15ms
+ ✓ tests/role-matrix.test.ts > an admin > GET /api/courses/{id}/enrollments is not blocked by the role check 15ms
+ ✓ tests/role-matrix.test.ts > an admin > POST /api/courses/{id}/tests is not blocked by the role check 14ms
+ ✓ tests/role-matrix.test.ts > an admin > GET /api/courses/{id}/tests is not blocked by the role check 8ms
+ ✓ tests/role-matrix.test.ts > an admin > GET /api/tests/{id} is not blocked by the role check 9ms
+ ✓ tests/role-matrix.test.ts > an admin > PATCH /api/tests/{id} is not blocked by the role check 7ms
+ ✓ tests/role-matrix.test.ts > an admin > PATCH /api/tests/{id}/active is not blocked by the role check 12ms
+ ✓ tests/role-matrix.test.ts > an admin > DELETE /api/tests/{id} is not blocked by the role check 8ms
+ ✓ tests/role-matrix.test.ts > an admin > POST /api/tests/{id}/questions is not blocked by the role check 8ms
+ ✓ tests/role-matrix.test.ts > an admin > PUT /api/tests/{id}/questions/{questionId} is not blocked by the role check 7ms
+ ✓ tests/role-matrix.test.ts > an admin > DELETE /api/tests/{id}/questions/{questionId} is not blocked by the role check 11ms
+ ✓ tests/role-matrix.test.ts > an admin > GET /api/tests/{id}/attempts is not blocked by the role check 12ms
+ ✓ tests/role-matrix.test.ts > an admin > GET /api/dashboard/admin is not blocked by the role check 23ms
+ ✓ tests/auth.test.ts > POST /api/auth/register > creates a student and returns the allow-listed user (no hash, no password) 107ms
+ ✓ tests/auth.test.ts > POST /api/auth/register > stores a bcrypt hash and never the password; passwordHash is not selected by default 33ms
+ ✓ tests/auth.test.ts > POST /api/auth/register > a duplicate email (any case) gives 409 and leaves one row 53ms
+ ✓ tests/auth.test.ts > POST /api/auth/register > two registrations at once leave exactly one user 38ms
+ ✓ tests/auth.test.ts > POST /api/auth/register > a `role` in the body gives 400 and creates nothing 19ms
+ ✓ tests/auth.test.ts > POST /api/auth/register > rejects a password that is too short 13ms
+ ✓ tests/auth.test.ts > POST /api/auth/register > rejects a password that is no digit 10ms
+ ✓ tests/auth.test.ts > POST /api/auth/register > rejects a password that is no letter 13ms
+ ✓ tests/auth.test.ts > POST /api/auth/register > rejects a password that is over 72 characters 12ms
+ ✓ tests/auth.test.ts > POST /api/auth/register > rejects a password that is over 72 bytes (multi-byte) 12ms
+ ✓ tests/auth.test.ts > POST /api/auth/register > accepts a password of exactly 72 characters 22ms
+ ✓ tests/auth.test.ts > POST /api/auth/register > rejects a bad email, empty name and unknown keys 22ms
+ ✓ tests/auth.test.ts > POST /api/auth/login > logs in and sets an httpOnly, SameSite=Strict cookie 25ms
+ ✓ tests/auth.test.ts > POST /api/auth/login > cookie is Secure in production and has no max-age when clearing 5ms
+ ✓ tests/auth.test.ts > POST /api/auth/login > wrong password and unknown email give the identical generic 401 50ms
+ ✓ tests/auth.test.ts > POST /api/auth/login > a NoSQL operator in the email does not match any user 18ms
+ ✓ tests/auth.test.ts > GET /api/auth/me > returns the user with a valid cookie 36ms
+ ✓ tests/auth.test.ts > GET /api/auth/me > 401 without a cookie 9ms
+ ✓ tests/auth.test.ts > GET /api/auth/me > 401 for garbage, wrongly signed, expired, alg=none and deleted-user tokens 62ms
+ ✓ tests/auth.test.ts > GET /api/auth/me > a token stops working once its user is deleted 32ms
+ ✓ tests/auth.test.ts > GET /api/auth/me > reflects a role change immediately (user is loaded from the database) 37ms
+ ✓ tests/auth.test.ts > POST /api/auth/logout > clears the cookie so /me is 401 again 38ms
+ ✓ tests/auth.test.ts > POST /api/auth/logout > is fine when not logged in 8ms
+ ✓ tests/auth.test.ts > requireRole > anonymous 401, student 403, admin 200 61ms
+ ✓ tests/auth.test.ts > password hashing > uses bcrypt cost 12 outside tests 4ms
+ ✓ tests/demo-seed.test.ts > seedDemo > refuses to run without an admin 12ms
+ ✓ tests/demo-seed.test.ts > seedDemo > creates the demo data through the real services, and is idempotent 358ms
+ ✓ tests/demo-seed.test.ts > seedDemo > gives the admin dashboard and Alice’s dashboard the documented numbers 177ms
+ ✓ tests/demo-seed.test.ts > seedDemo > the disabled course and the draft test are hidden from students 64ms
+ ✓ tests/seed.test.ts > seedAdmin > creates one admin who can log in 136ms
+ ✓ tests/seed.test.ts > seedAdmin > running it twice leaves exactly one admin 23ms
+ ✓ tests/seed.test.ts > seedAdmin > does not create a second admin even if the seed email changes 22ms
+ ✓ tests/seed.test.ts > seedAdmin > there is no public way to become an admin 27ms
+ ✓ tests/errorContract.test.ts > error contract > malformed JSON gives 400 VALIDATION_ERROR 58ms
+ ✓ tests/errorContract.test.ts > error contract > unknown route gives JSON 404 11ms
+ ✓ tests/errorContract.test.ts > error contract > an unexpected error gives 500 with no stack trace or internal detail 10ms
+ ✓ tests/errorContract.test.ts > error contract > unknown body keys give 400 with details 12ms
+ ✓ tests/errorContract.test.ts > error contract > unknown query keys and bad params give 400 17ms
+ ✓ tests/errorContract.test.ts > error contract > valid input is parsed (query coerced) and wrapped in { data, meta } 11ms
+ ✓ tests/errorContract.test.ts > error contract > maps AppError, duplicate-key and CastError to the contract 17ms
+ ✓ tests/openapi.test.ts > OpenAPI and docs > generates a document that includes /api/health and the error schema 42ms
+ ✓ tests/openapi.test.ts > OpenAPI and docs > serves Scalar at /api/docs and the spec when docs are on 83ms
+ ✓ tests/openapi.test.ts > OpenAPI and docs > does not serve docs when they are off (production) 14ms
+ ✓ tests/openapi.test.ts > OpenAPI auth entries > documents the four auth routes and the cookie scheme 11ms
+ ✓ tests/health.test.ts > GET /api/health > returns 200 with { data: { status: "ok" } } 50ms
+ ✓ tests/scoring.test.ts > scoreAnswers > gives 1 point per correct answer 3ms
+ ✓ tests/scoring.test.ts > scoreAnswers > counts unanswered questions as wrong 0ms
+ ✓ tests/scoring.test.ts > scoreAnswers > scores 100% when everything is right 0ms
+ ✓ tests/scoring.test.ts > scoreAnswers > ignores answers to questions that are not in the test 0ms
+ ✓ tests/scoring.test.ts > scoreAnswers > a correct option id for the wrong question does not score 0ms
+ ✓ tests/scoring.test.ts > scoreAnswers > an empty test scores 0 of 0 without dividing by zero 0ms
+ ✓ tests/scoring.test.ts > scoreAnswers > uses the last answer if a question appears twice 0ms
+ ✓ tests/scoring.test.ts > mergeAnswers > lets the payload override saved answers and keeps the rest 1ms
+ ✓ tests/env.test.ts > loadEnv > throws when JWT_SECRET is missing 6ms
+ ✓ tests/env.test.ts > loadEnv > throws when JWT_SECRET is shorter than 32 characters 1ms
+ ✓ tests/env.test.ts > loadEnv > applies defaults for a valid config 0ms
+ ✓ tests/progress.test.ts > calcProgress > is submitted attempts / active tests, with the mean score 3ms
+ ✓ tests/progress.test.ts > calcProgress > is 0% with no average when nothing is submitted 1ms
+ ✓ tests/progress.test.ts > calcProgress > is 100% when every active test is submitted 1ms
+ ✓ tests/progress.test.ts > calcProgress > does not divide by zero when the course has no active tests 0ms
+ ✓ tests/progress.test.ts > calcProgress > rounds to 2 decimals 1ms
+ ✓ tests/progress.test.ts > mean > is null for no values and the average otherwise 0ms
+
+ Test Files  18 passed (18)
+      Tests  410 passed (410)
+   Start at  13:49:26
+   Duration  83.97s (tests 65%, import 34%, transform 1%)
+
+    Isolate  18 workers spawned · ~256ms startup each (spawn + environment, per file)
+             at least ~4.35s faster with isolate: false — reuses workers across files instead of one per file
+
+JSON report written to C:/Users/ASUS/Desktop/harvee/harvee-elp/docs/test-results/vitest-results.json

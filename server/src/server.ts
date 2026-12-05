@@ -10,6 +10,7 @@ async function main(): Promise<void> {
   const production = env.NODE_ENV === 'production';
   const app = createApp({
     rateLimit: true,
+    trustProxy: env.TRUST_PROXY,
     docs: !production,
     logging: production ? 'combined' : 'dev',
   });

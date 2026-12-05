@@ -18,6 +18,8 @@ import { createTestRouter } from './modules/tests/test.routes.js';
 export interface AppOptions {
   /** Global (300/15min) and login/register (10/15min) rate limits. Off by default so tests are not throttled. */
   rateLimit?: boolean;
+  /** Reverse-proxy hops in front of Node (`TRUST_PROXY`). 0 = none. A count, never `true`. */
+  trustProxy?: number;
   /** Serve Scalar at /api/docs. Never in production. */
   docs?: boolean;
   /** HTTP request logging (morgan, never logs bodies) and server-side error logging. */
@@ -27,9 +29,11 @@ export interface AppOptions {
 }
 
 export function createApp(options: AppOptions = {}): Express {
-  const { rateLimit = false, docs = false, logging = false, extraRoutes } = options;
+  const { rateLimit = false, trustProxy = 0, docs = false, logging = false, extraRoutes } = options;
   const app = express();
   app.disable('x-powered-by');
+  // Before the rate limiters, which key on req.ip.
+  app.set('trust proxy', trustProxy);
 
   if (logging) app.use(morgan(logging));
 

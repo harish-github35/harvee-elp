@@ -30,7 +30,8 @@ These come from the Step 0 grilling and its revision (see [PROMPTS.md](PROMPTS.m
   - Strict Zod validation of body, params and query. One central error handler (Zod/E11000/CastError/invalid JSON). A 500 never leaks a stack trace. Another user's resources return 404. Unknown route: JSON 404.
 - **Security:**
   - helmet. JSON body limit 100kb.
-  - Rate limits: auth routes 10 requests per 15 minutes per IP, plus a global limit. Both are off in tests.
+  - Rate limits: auth routes 10 requests per 15 minutes per IP, plus a global limit (300 per 15 minutes; autosave `PUT /api/attempts/:id/answers` is exempt so a busy classroom cannot lose answers mid-exam). Both are off in tests.
+  - `TRUST_PROXY` env var: the number of reverse-proxy hops in front of Node (integer, default 0), passed to Express as `trust proxy`. Never `true`, which would let any client spoof its IP through `X-Forwarded-For` and dodge the limits. With 0 the header is ignored. Set it to the real hop count when deploying behind a proxy, otherwise every user shares the proxy's IP and one counter.
   - Mongo `sanitizeFilter`. No HTML sanitizing of input. URLs must be http(s).
   - A Zod-validated env loader that fails fast at startup. morgan never logs request bodies.
 - **API docs:** OpenAPI **generated from the Zod schemas** (`@asteasolutions/zod-to-openapi`; check that the installed version supports the installed Zod major version). Served with **Scalar UI** at `/api/docs` outside production only, and exported to `docs/openapi.json`. Postman imports `openapi.json`, so there is no hand-written collection. `docs/API.md` is a short overview: the auth flow, the error format, and the business rules.

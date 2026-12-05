@@ -702,3 +702,48 @@ start step 8
 ````
 
 **Produced:** `GET /api/attempts/me`, `GET /api/attempts/:id` (review), admin `GET /api/tests/:id/attempts`, progress calculation (also on the admin enrolled-students list), `GET /api/dashboard/admin` and `/me`, all finalizing expired attempts as specified, OpenAPI entries, and 33 new tests with known fixture numbers.
+
+---
+
+## Step 9: Security sweep, evidence, server docs
+
+**Category:** `follow-up`
+**Prompt:**
+
+````text
+start step 9
+````
+
+**Produced:** Role-matrix test (checked against the OpenAPI document), injection payload tests, demo seed (`npm run seed:demo`), `npm run test:report` with saved verbose and JSON output in `docs/test-results/` (409/409 passed), `docs/TESTING.md`, `docs/API.md`, regenerated `docs/openapi.json`, and the server half of `README.md`.
+
+---
+
+## Step 9 (follow-up): Exempt autosave from the global rate limit
+
+**Category:** `follow-up`
+**Prompt:**
+
+````text
+exempt autosave from rate limit
+````
+
+**Produced:** `globalLimiter` skips `PUT /api/attempts/:id/answers`; one new test in `security.test.ts`; `test:report` evidence regenerated (410/410); API.md, TESTING.md, README and DECISIONS.md updated.
+
+---
+
+## Step 9 (follow-up): TRUST_PROXY setting
+
+**Category:** `follow-up`
+**Prompt:**
+
+````text
+<!-- reply 1 -->
+> Not logged: I did not add this to docs/PROMPTS.md, because it isn't a numbered step. Tell me if you want an entry for it.
+
+log it
+
+
+Add a TRUST_PROXY env var (non-negative integer, default 0) to the Zod env schema and .env.example with a comment explaining it's the number of reverse-proxy hops in front of Node. In app.ts call app.set('trust proxy', env.TRUST_PROXY) before the rate limiters. Never use `true`. Add one test that with TRUST_PROXY=1 the limiter keys on X-Forwarded-For, and note the decision in docs/DECISIONS.md. Do nothing else.
+````
+
+**Produced:** `TRUST_PROXY` (integer, default 0) in the env schema and `.env.example`; `createApp({ trustProxy })` sets Express `trust proxy` before the limiters, and `server.ts` passes the env value; one new test in `security.test.ts`; decision noted in DECISIONS.md.
