@@ -3,6 +3,15 @@
 
 @custom-variant dark (&:is(.dark *));
 
+/* The radix-nova components style Radix state through these short variants. */
+@custom-variant data-open (&[data-state='open']);
+@custom-variant data-closed (&[data-state='closed']);
+@custom-variant data-active (&[data-state='active']);
+@custom-variant data-checked (&[data-state='checked']);
+@custom-variant data-unchecked (&[data-state='unchecked']);
+@custom-variant data-horizontal (&[data-orientation='horizontal']);
+@custom-variant data-vertical (&[data-orientation='vertical']);
+
 /* Tokens from client/DESIGN.md. Light theme only. */
 :root {
   --background: #ffffff;

@@ -1115,3 +1115,16 @@ start step 12 and run until step 18. commit code after completing each step.
 ````
 
 **Produced:** `/results` (paginated history linking to each review) and `/results/$attemptId` (score header, every question with "Your answer" / "Correct answer" / "No answer" by icon, colour and label; 404 → "Result not found"); result card "Review answers"; tests list "View result"; start 409 and submit 409 now go to the review.
+
+---
+
+## Step 16: Admin courses
+
+**Category:** `initial`
+**Prompt:** (the same single prompt covered steps 12 to 18)
+
+````text
+start step 12 and run until step 18. commit code after completing each step.
+````
+
+**Produced:** `/admin/courses` (table, status filter in the URL, enable/disable, delete with confirm and the server's 409 message), `/admin/courses/new` and `/admin/courses/$courseId/edit` (RHF + Zod, http(s) thumbnail URL, unique-title 409 on the field, empty URL removes the thumbnail), `/admin/courses/$courseId` with Tests and Enrolled students (progress) tabs; Radix state variants (`data-open`, `data-active`, `data-horizontal`, ...) added to `index.css` so the radix-nova components style correctly; shadcn table, tabs, textarea.

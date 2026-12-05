@@ -6,6 +6,8 @@ export const queryKeys = {
     list: (params: { page: number; status?: 'enabled' | 'disabled' }) =>
       ['courses', 'list', params] as const,
     detail: (id: string) => ['courses', 'detail', id] as const,
+    tests: (id: string) => ['courses', 'tests', id] as const,
+    students: (id: string, page: number) => ['courses', 'students', id, { page }] as const,
   },
   enrollments: {
     all: ['enrollments'] as const,
@@ -23,5 +25,6 @@ export const queryKeys = {
   dashboard: {
     all: ['dashboard'] as const,
     me: ['dashboard', 'me'] as const,
+    admin: ['dashboard', 'admin'] as const,
   },
 };
