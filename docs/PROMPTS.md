@@ -624,3 +624,16 @@ i verified all and server /health route is running fine. start step 2
 ````
 
 **Produced:** `AppError`, `validate()`, response helpers, central error handler, JSON 404, helmet, 100kb body limit, JSON-only mutating routes, rate limiters, mongoose `sanitizeFilter`, morgan, zod-to-openapi registry with Scalar at `/api/docs`, `npm run openapi:export` (`docs/openapi.json`), and 16 new tests.
+
+---
+
+## Step 3: Auth + seed
+
+**Category:** `follow-up`
+**Prompt:**
+
+````text
+start step 3
+````
+
+**Produced:** User model, register/login/logout/me with httpOnly SameSite=Strict JWT cookie, `requireAuth`/`requireRole`, idempotent `npm run seed` admin, OpenAPI entries for the four auth routes, a test-DB helper, and 31 new tests.

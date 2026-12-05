@@ -8,6 +8,10 @@ const envSchema = z.object({
   JWT_SECRET: z.string().min(32, 'JWT_SECRET must be at least 32 characters'),
   JWT_EXPIRES_IN: z.string().min(1).default('1d'),
   CLIENT_ORIGIN: z.string().url().default('http://localhost:5173'),
+  // Only read by `npm run seed`, which checks them itself.
+  SEED_ADMIN_NAME: z.string().min(1).default('Admin'),
+  SEED_ADMIN_EMAIL: z.string().min(1).optional(),
+  SEED_ADMIN_PASSWORD: z.string().min(1).optional(),
 });
 
 export type Env = z.infer<typeof envSchema>;
@@ -21,4 +25,12 @@ export function loadEnv(source: NodeJS.ProcessEnv = process.env): Env {
     throw new Error(`Invalid environment configuration:\n${problems}`);
   }
   return parsed.data;
+}
+
+let cached: Env | undefined;
+
+/** The validated environment, loaded once. Throws (fails fast) if it is invalid. */
+export function getEnv(): Env {
+  cached ??= loadEnv();
+  return cached;
 }

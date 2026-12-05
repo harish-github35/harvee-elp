@@ -26,3 +26,13 @@ describe('OpenAPI and docs', () => {
     expect(res.status).toBe(404);
   });
 });
+
+describe('OpenAPI auth entries', () => {
+  it('documents the four auth routes and the cookie scheme', () => {
+    const doc = generateOpenApiDocument();
+    for (const p of ['/api/auth/register', '/api/auth/login', '/api/auth/logout', '/api/auth/me']) {
+      expect(doc.paths?.[p]).toBeDefined();
+    }
+    expect(doc.components?.securitySchemes?.cookieAuth).toBeDefined();
+  });
+});

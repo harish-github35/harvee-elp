@@ -1,3 +1,4 @@
+import cookieParser from 'cookie-parser';
 import express, { type Express } from 'express';
 import helmet from 'helmet';
 import morgan from 'morgan';
@@ -5,11 +6,12 @@ import { Scalar } from '@scalar/express-api-reference';
 import { generateOpenApiDocument } from './docs/openapi.js';
 import { sendData } from './lib/respond.js';
 import { createErrorHandler, notFoundHandler } from './middleware/errorHandler.js';
-import { authLimiter, globalLimiter } from './middleware/rateLimit.js';
+import { globalLimiter } from './middleware/rateLimit.js';
 import { requireJson } from './middleware/requireJson.js';
+import { createAuthRouter } from './modules/auth/auth.routes.js';
 
 export interface AppOptions {
-  /** Auth (10/15min) and global rate limits. Off by default so tests are not throttled. */
+  /** Global (300/15min) and login/register (10/15min) rate limits. Off by default so tests are not throttled. */
   rateLimit?: boolean;
   /** Serve Scalar at /api/docs. Never in production. */
   docs?: boolean;
@@ -38,15 +40,17 @@ export function createApp(options: AppOptions = {}): Express {
   app.use(helmet());
   if (rateLimit) {
     app.use('/api', globalLimiter());
-    app.use('/api/auth', authLimiter());
   }
 
   app.use(express.json({ limit: '100kb' }));
   app.use(requireJson);
+  app.use(cookieParser());
 
   app.get('/api/health', (_req, res) => {
     sendData(res, { status: 'ok' });
   });
+
+  app.use('/api/auth', createAuthRouter({ rateLimit }));
 
   extraRoutes?.(app);
 

@@ -1,10 +1,8 @@
-import { Router } from 'express';
 import mongoose from 'mongoose';
 import request from 'supertest';
 import { describe, expect, it } from 'vitest';
 import { createApp } from '../src/app.js';
 import { configureMongoose } from '../src/lib/db.js';
-import { sendData } from '../src/lib/respond.js';
 
 describe('security base', () => {
   it('sets helmet headers and hides x-powered-by', async () => {
@@ -35,21 +33,22 @@ describe('security base', () => {
     expect(mongoose.get('sanitizeFilter')).toBe(true);
   });
 
-  it('rate limits auth routes after 10 requests and answers 429 RATE_LIMITED', async () => {
-    const app = createApp({
-      rateLimit: true,
-      extraRoutes: (a) => {
-        const r = Router();
-        r.get('/ping', (_req, res) => sendData(res, { ok: true }));
-        a.use('/api/auth', r);
-      },
-    });
+  it('rate limits login after 10 requests and answers 429 RATE_LIMITED', async () => {
+    const app = createApp({ rateLimit: true });
+    // An invalid body is rejected before touching the database, but still counts.
     for (let i = 0; i < 10; i++) {
-      expect((await request(app).get('/api/auth/ping')).status).toBe(200);
+      expect((await request(app).post('/api/auth/login').send({})).status).toBe(400);
     }
-    const blocked = await request(app).get('/api/auth/ping');
+    const blocked = await request(app).post('/api/auth/login').send({});
     expect(blocked.status).toBe(429);
     expect(blocked.body.error.code).toBe('RATE_LIMITED');
+  });
+
+  it('does not count /api/auth/me against the login limit', async () => {
+    const app = createApp({ rateLimit: true });
+    for (let i = 0; i < 15; i++) {
+      expect((await request(app).get('/api/auth/me')).status).toBe(401);
+    }
   });
 
   it('does not rate limit when the option is off (the default)', async () => {

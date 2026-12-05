@@ -1,10 +1,10 @@
 import mongoose from 'mongoose';
 import { createApp } from './app.js';
-import { loadEnv } from './config/env.js';
+import { getEnv } from './config/env.js';
 import { configureMongoose } from './lib/db.js';
 
 async function main(): Promise<void> {
-  const env = loadEnv();
+  const env = getEnv();
   configureMongoose();
   await mongoose.connect(env.MONGO_URI);
   const production = env.NODE_ENV === 'production';
