@@ -23,3 +23,10 @@ export interface Page<T> {
   items: T[];
   meta: PageMeta;
 }
+
+export type StartTestResponse = S['StartTestResponse'];
+export type StudentQuestion = S['StudentQuestion'];
+export type AnswerInput = S['AnswerRequest'];
+export type SavedAnswer = S['SavedAnswer'];
+export type SubmitResult = S['SubmitResult'];
+export type AttemptReview = S['AttemptReview'];

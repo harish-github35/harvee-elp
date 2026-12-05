@@ -11,6 +11,7 @@ export const studentNav: NavItem[] = [
   { to: '/', label: 'Dashboard', exact: true },
   { to: '/courses', label: 'Courses' },
   { to: '/my-courses', label: 'My courses' },
+  { to: '/tests', label: 'Tests' },
 ];
 
 export const adminNav: NavItem[] = [{ to: '/admin', label: 'Dashboard', exact: true }];

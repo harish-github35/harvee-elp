@@ -19,6 +19,8 @@ import { Route as StudentMyCoursesRouteImport } from './routes/_student/my-cours
 import { Route as AdminAdminIndexRouteImport } from './routes/_admin/admin/index'
 import { Route as StudentCoursesIndexRouteImport } from './routes/_student/courses/index'
 import { Route as StudentCoursesCourseIdRouteImport } from './routes/_student/courses/$courseId'
+import { Route as StudentTestsIndexRouteImport } from './routes/_student/tests/index'
+import { Route as StudentTestsTestIdTakeRouteImport } from './routes/_student/tests/$testId/take'
 
 const AdminRoute = AdminRouteImport.update({
   id: '/_admin',
@@ -67,6 +69,16 @@ const StudentCoursesCourseIdRoute = StudentCoursesCourseIdRouteImport.update({
   path: '/courses/$courseId',
   getParentRoute: () => StudentRoute,
 } as any)
+const StudentTestsIndexRoute = StudentTestsIndexRouteImport.update({
+  id: '/tests/',
+  path: '/tests/',
+  getParentRoute: () => StudentRoute,
+} as any)
+const StudentTestsTestIdTakeRoute = StudentTestsTestIdTakeRouteImport.update({
+  id: '/tests/$testId/take',
+  path: '/tests/$testId/take',
+  getParentRoute: () => StudentRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof StudentIndexRoute
@@ -76,6 +88,8 @@ export interface FileRoutesByFullPath {
   '/courses/$courseId': typeof StudentCoursesCourseIdRoute
   '/admin/': typeof AdminAdminIndexRoute
   '/courses/': typeof StudentCoursesIndexRoute
+  '/tests/': typeof StudentTestsIndexRoute
+  '/tests/$testId/take': typeof StudentTestsTestIdTakeRoute
 }
 export interface FileRoutesByTo {
   '/': typeof StudentIndexRoute
@@ -85,6 +99,8 @@ export interface FileRoutesByTo {
   '/courses/$courseId': typeof StudentCoursesCourseIdRoute
   '/admin': typeof AdminAdminIndexRoute
   '/courses': typeof StudentCoursesIndexRoute
+  '/tests': typeof StudentTestsIndexRoute
+  '/tests/$testId/take': typeof StudentTestsTestIdTakeRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -98,6 +114,8 @@ export interface FileRoutesById {
   '/_student/courses/$courseId': typeof StudentCoursesCourseIdRoute
   '/_admin/admin/': typeof AdminAdminIndexRoute
   '/_student/courses/': typeof StudentCoursesIndexRoute
+  '/_student/tests/': typeof StudentTestsIndexRoute
+  '/_student/tests/$testId/take': typeof StudentTestsTestIdTakeRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -109,6 +127,8 @@ export interface FileRouteTypes {
     | '/courses/$courseId'
     | '/admin/'
     | '/courses/'
+    | '/tests/'
+    | '/tests/$testId/take'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -118,6 +138,8 @@ export interface FileRouteTypes {
     | '/courses/$courseId'
     | '/admin'
     | '/courses'
+    | '/tests'
+    | '/tests/$testId/take'
   id:
     | '__root__'
     | '/_admin'
@@ -130,6 +152,8 @@ export interface FileRouteTypes {
     | '/_student/courses/$courseId'
     | '/_admin/admin/'
     | '/_student/courses/'
+    | '/_student/tests/'
+    | '/_student/tests/$testId/take'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -210,6 +234,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof StudentCoursesCourseIdRouteImport
       parentRoute: typeof StudentRoute
     }
+    '/_student/tests/': {
+      id: '/_student/tests/'
+      path: '/tests'
+      fullPath: '/tests/'
+      preLoaderRoute: typeof StudentTestsIndexRouteImport
+      parentRoute: typeof StudentRoute
+    }
+    '/_student/tests/$testId/take': {
+      id: '/_student/tests/$testId/take'
+      path: '/tests/$testId/take'
+      fullPath: '/tests/$testId/take'
+      preLoaderRoute: typeof StudentTestsTestIdTakeRouteImport
+      parentRoute: typeof StudentRoute
+    }
   }
 }
 
@@ -240,6 +278,8 @@ interface StudentRouteChildren {
   StudentIndexRoute: typeof StudentIndexRoute
   StudentCoursesCourseIdRoute: typeof StudentCoursesCourseIdRoute
   StudentCoursesIndexRoute: typeof StudentCoursesIndexRoute
+  StudentTestsIndexRoute: typeof StudentTestsIndexRoute
+  StudentTestsTestIdTakeRoute: typeof StudentTestsTestIdTakeRoute
 }
 
 const StudentRouteChildren: StudentRouteChildren = {
@@ -247,6 +287,8 @@ const StudentRouteChildren: StudentRouteChildren = {
   StudentIndexRoute: StudentIndexRoute,
   StudentCoursesCourseIdRoute: StudentCoursesCourseIdRoute,
   StudentCoursesIndexRoute: StudentCoursesIndexRoute,
+  StudentTestsIndexRoute: StudentTestsIndexRoute,
+  StudentTestsTestIdTakeRoute: StudentTestsTestIdTakeRoute,
 }
 
 const StudentRouteWithChildren =

@@ -1089,3 +1089,16 @@ start step 12 and run until step 18. commit code after completing each step.
 ````
 
 **Produced:** `/courses` (paginated catalogue, enrolled marker), `/courses/$courseId` (enrol, enrolled state, 409 message, the course's active tests with status, `notFound` for disabled or missing courses), `/my-courses` (progress bars), `/` student dashboard (totals, course progress, recent results); course, enrollment, test and dashboard services and query keys.
+
+---
+
+## Step 14: Test taking
+
+**Category:** `initial`
+**Prompt:** (the same single prompt covered steps 12 to 18)
+
+````text
+start step 12 and run until step 18. commit code after completing each step.
+````
+
+**Produced:** `/tests` (status tags, Start confirm, Resume) and `/tests/$testId/take` (preload off; loader calls the idempotent start; one question per screen with a Radix RadioGroup, letter keys, numbered navigator; autosave per question with mutation scopes, retries and a header indicator; offline banner; server-offset timer with warning style and live announcements at 5 min, 1 min, 30 s; auto-submit once at 0; submit confirm with the unanswered count; `useBlocker` leave confirm; result card; start 409 → back to tests, 403/404 → "This test isn't available", autosave 409 → submit, submit 409 → back to tests).
