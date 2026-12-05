@@ -4,6 +4,7 @@ Project: Harvee E-learning module (`harvee-elp`). TypeScript MERN. `server/` and
 
 ## Before every step
 - **Read [`docs/DECISIONS.md`](docs/DECISIONS.md) first. It overrides your defaults.** If a request conflicts with it, point out the conflict before writing code. If the user confirms a change, update DECISIONS.md in the same step.
+- The ordered build steps, with what each produces and how to verify it, are in [`docs/PLAN.md`](docs/PLAN.md).
 - Work in small steps. Do only what the current prompt asks.
 
 ## Prompt logging (required deliverable)

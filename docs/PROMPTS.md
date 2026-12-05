@@ -598,3 +598,16 @@ commit all with message "first commit"
 ````
 
 **Produced:** First git commit of the Step 0 files.
+
+---
+
+## Step 1: Mongo + server scaffold
+
+**Category:** `initial`
+**Prompt:**
+
+````text
+Read AGENTS.md, docs/DECISIONS.md and docs/PLAN.md. Do only Step 1. Don't start Step 2. Append my prompt to docs/PROMPTS.md per the logging rules. Stop for my review.
+````
+
+**Produced:** `docker-compose.yml` (mongo:8, named volume) and the `server/` scaffold: ESM package, strict tsconfig, ESLint/Prettier, `server/AGENTS.md`, `.env.example`, Zod env loader, `app.ts`/`server.ts`, `GET /api/health`, Vitest + Supertest with health and env tests.
