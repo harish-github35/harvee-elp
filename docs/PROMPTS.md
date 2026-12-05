@@ -611,3 +611,16 @@ Read AGENTS.md, docs/DECISIONS.md and docs/PLAN.md. Do only Step 1. Don't start 
 ````
 
 **Produced:** `docker-compose.yml` (mongo:8, named volume) and the `server/` scaffold: ESM package, strict tsconfig, ESLint/Prettier, `server/AGENTS.md`, `.env.example`, Zod env loader, `app.ts`/`server.ts`, `GET /api/health`, Vitest + Supertest with health and env tests.
+
+---
+
+## Step 2: Error contract, security base, OpenAPI
+
+**Category:** `follow-up`
+**Prompt:**
+
+````text
+i verified all and server /health route is running fine. start step 2
+````
+
+**Produced:** `AppError`, `validate()`, response helpers, central error handler, JSON 404, helmet, 100kb body limit, JSON-only mutating routes, rate limiters, mongoose `sanitizeFilter`, morgan, zod-to-openapi registry with Scalar at `/api/docs`, `npm run openapi:export` (`docs/openapi.json`), and 16 new tests.
