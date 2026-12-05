@@ -28,7 +28,7 @@ A role-based e-learning module: admins manage courses, tests and questions; stud
 | Security | bcryptjs, helmet, express-rate-limit, cookie-parser                                          |
 | Tests    | Vitest 5 + Supertest against a real MongoDB                                                  |
 | Docs     | OpenAPI 3 generated from the Zod schemas, Scalar UI at `/api/docs`                           |
-| Client   | React + Vite _(added with the client)_                                                       |
+| Client   | React 19, Vite, Tailwind CSS v4, ReUI (shadcn registry, Radix), TanStack Router and Query, React Hook Form + Zod _(built in steps 11 to 18)_ |
 
 ## Prerequisites
 
@@ -154,5 +154,9 @@ npm run test:report
 ```
 
 ## Frontend _(added with the client)_
+
+**Design credit:** the client's look is inspired by the [Duolingo DESIGN.md from designmd.co](https://www.designmd.co/d/duolingo), corrected for accessibility in [`client/DESIGN.md`](client/DESIGN.md) (original kept in [`client/DESIGN.source.md`](client/DESIGN.source.md)). This project is not affiliated with Duolingo and uses no Duolingo name, logo or assets.
+
+**Known limitations (decided):** light theme only, no dark mode; a test's question lock is shown only when an edit returns 409.
 
 Client setup, pages, screenshots, the manual end-to-end checklist, and known limitations are added when the client is built.

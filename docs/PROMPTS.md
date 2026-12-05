@@ -747,3 +747,306 @@ Add a TRUST_PROXY env var (non-negative integer, default 0) to the Zod env schem
 ````
 
 **Produced:** `TRUST_PROXY` (integer, default 0) in the env schema and `.env.example`; `createApp({ trustProxy })` sets Express `trust proxy` before the limiters, and `server.ts` passes the env value; one new test in `security.test.ts`; decision noted in DECISIONS.md.
+
+---
+
+## Step 10: Client decisions (grilling)
+
+**Category:** `initial`
+**Prompt:**
+
+````text
+/grill-me This is Step 10 of docs/PLAN.md: the CLIENT grilling session. Do not write code, scaffold, install anything or commit. Interview me one question at a time, each with your recommended answer, until the client plan is settled.
+
+Read first: AGENTS.md, docs/PLAN.md, docs/DECISIONS.md, server/AGENTS.md, docs/openapi.json (the real API contract), client/DESIGN.md.
+
+Context. The server (steps 1-9) is finished and reviewed. This is the client for the Harvee Designs Full Stack assessment: a student and admin e-learning web app (course catalog, enroll, timed tests with autosave and auto-submit, results review, admin course/test/attempt management and dashboard). TypeScript everywhere. client/ is an independent npm project, not a monorepo, and runs on my machine with a Vite dev proxy for /api to :5000. A live-coding round follows, so every choice must be something I can explain.
+
+Already decided (don't re-ask, but challenge anything that conflicts with the server):
+- React + TypeScript + Vite, Tailwind CSS, TanStack Router (SPA only, NOT TanStack Start), TanStack Query for data fetching, Zustand only if state is genuinely needed, React Hook Form + Zod for every form.
+- UI components from ReUI (reui.io), adapted to the Duolingo-inspired client/DESIGN.md. I specifically want ReUI's questionnaire component (https://reui.io/components/questionnaire/c-questionnaire-1) for multiple-choice questions.
+- The ReUI MCP server (reui, https://mcp.reui.io) should now be connected in this project: check it with /mcp and tell me if it is not. Also list which ReUI/shadcn skills you can actually see. Do not assume they exist.
+- client/DESIGN.md comes from https://www.designmd.co/d/duolingo and must be credited in README.md and at the top of DESIGN.md. It is "inspired by" only. No Duolingo name, logo or assets in the app.
+- The client never touches the JWT (httpOnly cookie); it restores the session via /auth/me. The test timer uses an expiresAt minus serverNow offset. Autosave per answer, auto-submit at 0, resume on reload. No automated client tests, only a manual E2E checklist with screenshots.
+
+Things to grill me on (add your own):
+1. client/DESIGN.md is auto-generated and flawed. Its prose contradicts its tokens (background and on-primary descriptions, linear vs ease), its contrast numbers are wrong, white on #58cc02 is about 2.1:1 and fails AA, body text is 13px bold, the duolingo-sans font is proprietary, and there are no error/success/warning tokens, no dark mode and no button-style spec. Settle each: corrected tokens, font fallback, type scale, semantic colours for correct/incorrect answers, whether to ship dark mode, and what we correct in the file versus keep as the original.
+2. How ReUI components get into the project (shadcn registry CLI, Tailwind version, component ownership), and how the questionnaire component is adapted for timed tests, selected, correct, incorrect and review states, and keyboard and screen-reader behaviour.
+3. TanStack Router: file-based or code-based routes, route guards for student/admin using router context and /auth/me, redirects, error and not-found routes.
+4. Types and API client: generate types from docs/openapi.json (openapi-typescript?) or hand-written. Fetch wrapper, credentials, the error-shape mapping to the form errors, and sharing Zod schemas with the server without a monorepo.
+5. TanStack Query: query-key conventions, invalidation after mutations, how autosave mutations behave (ordering, retries, debounce, offline or failure UI, the "saved" indicator), and how the dashboard and attempt reads interact with the server's finalizeExpired.
+6. What, if anything, belongs in Zustand versus Query versus URL state.
+7. The test-taking screen in detail: timer drift, tab sleep, reload and resume, submit-at-zero race, double submit, leaving the page, 409/404/expired responses.
+8. Every screen and route for student and admin, including loading, empty and error states, toasts, and the test builder UX for questions and options.
+9. Folder structure, lint/format/typecheck commands and env handling (Vite proxy).
+10. The manual E2E checklist and screenshot plan, and how the client work is split into steps for cheaper Sonnet sessions.
+
+Logging rules (same as Step 0): this session's prompts and each question with my chosen answer go verbatim into docs/PROMPTS.md as "Step 10" when we write files. Settled decisions go into docs/DECISIONS.md. Do not write commit hashes or touch docs/ISSUES.md.
+
+When the grilling is done, give a plan that covers: DECISIONS.md additions, the PROMPTS.md Step 10 entry, the corrected client/DESIGN.md plus the README credit, a client/AGENTS.md (rules, commands, structure), and the client steps table to append to docs/PLAN.md. Stop for my review after the plan.
+````
+
+**Facts reported before the questions:** `.mcp.json` lists `reui` (https://mcp.reui.io) but no reui tools were loaded in the session (approve or authenticate it via `/mcp`). No ReUI or shadcn skills were visible. ReUI installs via the shadcn CLI registry, targets Tailwind v4 and React 19, ships Base UI and Radix versions, and its questionnaire has no timer, correct/incorrect states or API calls.
+
+### Questions and answers
+
+Each question is quoted as asked, with its options (label: description) and the answer chosen.
+
+**Q1**
+
+````text
+Q1 primary button contrast: white on #58cc02 fails AA (2.1:1). How should primary buttons look?
+- Bright fill, dark label (Recommended): Keep #58cc02 fill with #132a00 label (~7.4:1). Add #2b7a0b as primary-strong for links, focus ring, green text on white (~5.4:1).
+- Dark fill, white label: Use #2b7a0b as the button fill with white text (~5.4:1). Safer, but darker than the reference look.
+````
+
+**Answer:** `Bright fill, dark label (Recommended)`
+
+**Q2**
+
+````text
+Q2 font: duolingo-sans is proprietary and can't ship. What do we use?
+- Nunito, self-hosted (Recommended): Rounded, friendly, OFL-licensed. Installed via @fontsource-variable/nunito (bundled by Vite, no Google CDN request). Stack: Nunito, ui-sans-serif, system-ui, sans-serif.
+- System font stack only: ui-sans-serif, system-ui, Segoe UI… Zero download, but loses the rounded playful feel.
+- Nunito via Google Fonts CDN: Simplest link tag, but a third-party request on every load.
+````
+
+**Answer:** `Nunito via Google Fonts CDN`
+
+**Q3**
+
+````text
+Q3 type scale: the file's 13px bold body with 1.23 line-height is too small and tight. Adopt this corrected scale (Nunito)? Body 16px/1.5 weight 500; small 14px/1.45 600; h3 20px 700; h2 24px 800; h1 32px/1.2 800; buttons and eyebrow labels 15px 700 uppercase with the original 0.8px tracking (keeps the reference's signature). Mapped onto Tailwind's default text-sm/base/xl/2xl/4xl.
+- Yes, this scale (Recommended): Readable 16px body; the 0.8px tracking survives only on uppercase buttons/labels, where it came from.
+- Same, but no uppercase: Sentence-case buttons and labels; simpler, less 'playful'.
+````
+
+**Answer:** `Yes, this scale (Recommended)`
+
+**Q4**
+
+````text
+Q4 semantic colours (all checked for AA). Adopt? success/correct: surface #d7ffb8, border #58cc02, text #2b7a0b (4.8:1). error/incorrect: surface #ffdfe0, border+text #c81e1e (5.8:1 on white; also destructive button fill with white text). warning (timer under 1 min, unsaved): fill #ffc800 with #3c3c3c text (7.1:1). info/accent: keep #1cb0f6 for decoration only, #0a6fa8 for info text/links-on-tint (5.5:1). muted text #777777 → #6b6b6b (4.48 fails, 5.3 passes). Answer states in review always pair colour with an icon (check / x) and a text label ('Your answer', 'Correct answer').
+- Yes, these tokens (Recommended): Mapped onto ReUI's --success, --destructive, --warning, --info CSS variables so ReUI components pick them up.
+- Yes, but keep #777777 muted: Stay closer to the original; muted text then only for non-essential hints.
+````
+
+**Answer:** `Yes, these tokens (Recommended)`
+
+**Q5**
+
+````text
+Q5 dark mode: ship it?
+- No, light only (Recommended): The reference has no dark tokens; every colour above would need a second AA-checked set and a toggle. Keep ReUI's .dark block unused. Note it as a known limitation in README.
+- Yes, follow system preference: Add a checked dark palette and .dark class via prefers-color-scheme. More screens to verify and screenshot.
+````
+
+**Answer:** `No, light only (Recommended)`
+
+**Q6**
+
+````text
+Q6 button spec (missing from the file): adopt the 'pressable' style? Solid fill, 12px radius, 48px min height (44px touch target met), 4px bottom border in a darker shade (primary #58a700, decorative only), on :active the border collapses to 0 and the button moves down 4px. Variants: primary, secondary (white, #e5e5e5 border, #3c3c3c label), destructive (#c81e1e, white), ghost. Disabled: #e5e5e5 fill, #6b6b6b label, no border, aria-disabled. Focus: 2px #2b7a0b ring, 2px offset.
+- Yes, pressable buttons (Recommended): The recognisable signature of the reference, done as a ReUI/shadcn Button variant set via cva; owned in src/components/ui/button.tsx.
+- Flat shadcn buttons: Stock ReUI button look recoloured; less effort, less character.
+````
+
+**Answer:** `Yes, pressable buttons (Recommended)`
+
+**Q7**
+
+````text
+Q7 spacing, radius, motion, breakpoints. The file's 10px grid, 300ms 'linear vs ease' contradiction and 9 odd breakpoints don't fit Tailwind. Adopt: Tailwind's default 4px spacing scale (use multiples that land on 8/12/16/20/24/32); radius 12px for buttons/inputs/option tiles, 16px for cards, full pill for badges; motion 150ms ease-out for hover/press, 200ms for panels, all disabled under prefers-reduced-motion; Tailwind default breakpoints (sm 640, md 768, lg 1024) with mobile-first layout.
+- Yes (Recommended): Standard Tailwind values I can explain in the live round; DESIGN.md records why each original value was changed.
+- Keep 300ms ease and 10px grid: Stay literal to the file via custom Tailwind theme values.
+````
+
+**Answer:** `Yes (Recommended)`
+
+**Q8**
+
+````text
+Q8 the DESIGN.md file itself: how do we keep the original vs the corrections?
+- Rewrite with credit + changes table (Recommended): Top: 'Inspired by the Duolingo DESIGN.md from designmd.co (link). Not affiliated; no Duolingo name, logo or assets in the app.' Front-matter tokens become the corrected ones (name: 'Harvee ELP'). A 'Changes from the source' table lists each original value → new value → reason (contrast maths, wrong prose, proprietary font…). Original stays reachable via the link and git history.
+- Keep original verbatim + separate corrected file: client/DESIGN.source.md untouched, client/DESIGN.md corrected. Full traceability, but two files and a copied third-party doc in the repo.
+````
+
+**Answer:** `Keep original verbatim + separate corrected file`
+
+**Q9**
+
+````text
+Q9 ReUI ships every component in a Base UI and a Radix version. Which primitive base?
+- Radix (Recommended): Most shadcn examples, docs and interview knowledge assume Radix; its RadioGroup gives roving focus + arrow keys + role=radiogroup for the answer options. Style e.g. 'radix-nova' in components.json.
+- Base UI: ReUI's docs example uses 'base-nova'; newer, from the MUI team. Fewer references to lean on in a live round.
+````
+
+**Answer:** `Radix (Recommended)`
+
+**Q10**
+
+````text
+Q10 install and ownership: React 19 + Tailwind v4 (@tailwindcss/vite, no tailwind.config.js; tokens in src/index.css @theme + :root CSS variables). `npx shadcn@latest init` once, add the @reui registry to components.json, then `npx shadcn@latest add <component>` only for components actually used. Generated files land in src/components/ui/ and are OUR code from then on (edited freely, linted, no re-adding over local changes). The ReUI MCP is only a lookup aid; the CLI is what installs.
+- Yes (Recommended): Matches ReUI's own requirements (Tailwind v4, React 19, shadcn registry).
+- Copy source by hand: No shadcn CLI or components.json; paste code from reui.io. More control, more manual dependency tracking.
+````
+
+**Answer:** `Yes (Recommended)`
+
+**Q11**
+
+````text
+Q11 adapting c-questionnaire-1 for timed tests. Taking: one question per screen (as the block does); options are a Radix RadioGroup (arrow keys, role=radiogroup, aria-labelledby the question) plus the block's A–F letter shortcuts; choosing an option autosaves at once; 'Skip' removed, Prev/Next free; a numbered question navigator shows answered/unanswered/current; 'Submit test' always available with a confirm dialog that states the unanswered count; the block's FormData submit is replaced by our API calls. States: default, selected (primary border + tint), disabled (after time-up/submitting). Review is NOT the questionnaire: a read-only list of all questions, each option marked 'Your answer' and/or 'Correct answer' with icon + colour; unanswered shown as 'No answer'.
+- Yes (Recommended): Keeps the component you chose for taking, and a simpler static layout for review where scanning all answers matters.
+- All questions on one page: Drop the stepper; one scrolling form. Simpler, but loses most of the questionnaire block.
+- Questionnaire for review too: Step through review one question at a time with correct/incorrect states.
+````
+
+**Answer:** `Yes (Recommended)`
+
+**Q12**
+
+````text
+Q12 TanStack Router: file-based or code-based routes?
+- File-based (Recommended): @tanstack/router-plugin for Vite generates src/routeTree.gen.ts (committed, excluded from lint/format). Pathless layout routes _auth, _student, _admin hold guards. TanStack's recommended path; adding a page = adding a file.
+- Code-based: One explicit route tree in src/router.tsx with createRoute(). Nothing generated, everything visible in one file; more boilerplate.
+````
+
+**Answer:** `File-based (Recommended)`
+
+**Q13**
+
+````text
+Q13 guards and redirects. Router context = { queryClient }. Root beforeLoad: queryClient.ensureQueryData(['auth','me']) where a 401 resolves to null (not an error). Layout _student beforeLoad: no user → redirect('/login?redirect=<current path>'); admin → redirect('/admin'). _admin: no user → login; student → redirect('/') (role home; no 403 page). _auth (login/register): already signed in → role home. After login: setQueryData(me) and navigate to `redirect` only if it starts with '/' and not '//' (no open redirect), else role home. Logout: POST, queryClient.clear(), navigate('/login'). Any later API 401 (cookie expired): clear the me query and redirect to login with the current path. Errors: root notFoundComponent (unknown URL); loaders throw notFound() on API 404 ("Course not found" in-layout); errorComponent per layout with a Retry button; the server's message shown, never a stack.
+- Yes (Recommended): Server stays the authority (every API call is still role-checked); the client guards are UX only.
+- Show a 403 page for wrong role: Same, but a student opening /admin sees 'Not allowed' instead of being redirected.
+````
+
+**Answer:** `Yes (Recommended)`
+
+**Q14**
+
+````text
+Q14 types and API client. Generate types with openapi-typescript from ../docs/openapi.json into src/api/schema.d.ts (`npm run api:types`, committed, re-run whenever the server contract changes). Calls go through openapi-fetch (typed paths, params and bodies; baseUrl '' so the Vite proxy handles /api; credentials 'same-origin' is the default and enough). One `unwrap()` returns `data` (and `meta`) or throws `ApiError { status, code, message, details }`. Form Zod schemas are hand-written in the client mirroring the server's rules (no code sharing, no monorepo); the server stays the authority, and a VALIDATION_ERROR's details are mapped onto fields with RHF setError, anything else shown as a form-level alert.
+- Yes, openapi-typescript + openapi-fetch (Recommended): Contract drift becomes a type error; tiny runtime (~6kB).
+- openapi-typescript + own fetch wrapper: Generated types only; a ~40-line apiFetch<T>() written by hand. Slightly more to explain, zero extra dependency.
+- Hand-written types: No generator; types typed out from openapi.json. Can drift silently.
+````
+
+**Answer:** `Yes, openapi-typescript + openapi-fetch (Recommended)`
+
+**Q15**
+
+````text
+Q15 Query conventions. A key factory per feature (src/features/<f>/keys.ts), e.g. ['courses','list',{page,status}], ['courses','detail',id], ['tests','mine'], ['attempts','mine'], ['attempts','review',id], ['dashboard','me'|'admin'], ['auth','me']. Defaults: staleTime 30s; queries retry once, never on 4xx; mutations never auto-retry (except autosave, next question). Invalidate by prefix after mutations: enroll → courses, enrollments, tests, dashboard; submit → tests, attempts, dashboard; admin course/test/question edits → that resource's prefix + dashboard. No optimistic updates except the selected answer on the test screen. Success/error toasts via shadcn's Sonner; field errors stay inline.
+- Yes (Recommended): Predictable, explainable invalidation; prefix keys mean one line per mutation.
+- Invalidate everything after any mutation: queryClient.invalidateQueries() with no key. Simplest, more refetching.
+````
+
+**Answer:** `Yes (Recommended)`
+
+**Q16**
+
+````text
+Q16 autosave behaviour. A click saves immediately (no debounce: a radio choice is one discrete event). Ordering: useMutation with `scope: { id: 'answer-' + questionId }`, which TanStack Query v5 runs serially per scope, so two quick changes to one question arrive in order and the last choice wins; different questions save in parallel. Retry: up to 3 with backoff on network errors/5xx/429; never on 409 (submitted or time is up → leave for the result screen) or 400. Local answers are the source of truth on screen; each save response re-syncs the clock offset from serverNow. Indicator in the header: 'Saving…' / 'All answers saved' / 'N not saved — retrying' plus an offline banner from online/offline events. Safety net: Submit always sends every local answer in its payload (the server merges it within the deadline), so a failed autosave is never lost on a normal submit.
+- Yes (Recommended): Uses a built-in Query feature (mutation scopes) instead of a hand-made queue.
+- Debounced batch save: Collect changes and save every few seconds. Fewer requests, but the API saves one answer per call, so it would still be N calls.
+````
+
+**Answer:** `Yes (Recommended)`
+
+**Q17**
+
+````text
+Q17 state placement: no Zustand at all? Server state (incl. the current user) lives in Query; list page/filter and the current question number live in URL search params, validated by the route's Zod validateSearch (so reload returns to the same question and page); the test screen's local answers map and dialogs are plain React state in the take-test route, seeded from savedAnswers on start/resume.
+- No Zustand (Recommended): Nothing global and client-only remains; 'Zustand only if genuinely needed' → not needed. One fewer dependency to justify.
+- Zustand for the test session: Put answers/timer/save status in a store. Easier cross-component access, but duplicates what route state + Query already hold.
+````
+
+**Answer:** `No Zustand (Recommended)`
+
+**Q18**
+
+````text
+Q18 timer. offset = serverNow − midpoint(request sent, response received), re-measured on start/resume and every autosave response. remaining = expiresAt − (Date.now() + offset), recomputed from the clock on every 1s tick (never decremented, so throttled background tabs can't drift) and immediately on visibilitychange → visible. Display mm:ss in a role=timer element; warning style under 1 min; screen readers get aria-live 'polite' announcements only at 5 min, 1 min and 30 s left (not every second). At 0: options disabled, auto-submit with every local answer once (a ref guard prevents a second call); the server's 30 s grace absorbs latency; if the deadline+grace has passed the server still returns 200 with autoSubmitted, which we show as 'Time's up — submitted automatically'.
+- Yes (Recommended): Server time is the authority; the client only displays it.
+- Simpler offset: offset = serverNow − Date.now() at response time, ignoring request latency (up to RTT/2 error, absorbed by the 30 s grace).
+````
+
+**Answer:** `Yes (Recommended)`
+
+**Q19**
+
+````text
+Q19 entering, leaving and error responses on the test screen. Entry: the test list's 'Start' opens a confirm ('N questions, M minutes, the timer starts now and keeps running if you leave'); 'Resume' skips it. Route /tests/$testId/take has preload disabled (so hovering a link never POSTs) and its loader calls the idempotent start, so a reload simply resumes with savedAnswers and the same expiresAt. Leaving inside the app: TanStack Router useBlocker confirm ('timer keeps running, your answers are saved'); no browser beforeunload prompt, since answers are already on the server. Responses: start 409 (already submitted) → toast + redirect to that attempt's review; start 403/404 → in-layout 'This test isn't available' with a link back; autosave 409 → stop saving and call submit, which finalizes and returns the result; submit 409 (lost a double-submit race or already auto-finalized) → go to review; submit button disabled while pending. After submit: a result card (score, total, %, 'submitted automatically' badge if so) with 'Review answers'.
+- Yes (Recommended): Every server outcome from DECISIONS.md has exactly one client behaviour.
+- Add beforeunload prompt too: Same, plus the browser's native 'Leave site?' dialog on tab close/reload (also fires on reload, which is a normal resume).
+````
+
+**Answer:** `Yes (Recommended)`
+
+**Q20**
+
+````text
+Q20 route map. Public: /login, /register. Student: / (dashboard: totals, my courses with progress, 5 recent results), /courses (catalogue, paginated), /courses/$courseId (detail, Enroll or 'Enrolled', and this course's tests when enrolled), /my-courses (progress bars), /tests (all my tests with not started / in progress / submitted), /tests/$testId/take, /results (history), /results/$attemptId (review). Admin: /admin (dashboard: counts, recent enrollments, recent submissions), /admin/courses (table, status filter, enable/disable switch, delete with 409 'disable it instead' shown in the dialog), /admin/courses/new and /admin/courses/$courseId/edit (one form), /admin/courses/$courseId (tabs: Tests | Enrolled students with progress), /admin/tests/$testId (builder), /admin/tests/$testId/attempts. Shell: top bar with role-specific links and a user menu (name, Log out); a sheet menu under md. Every list: skeleton while loading, empty state with a next action, error card with Retry.
+- Yes (Recommended): Covers every PDF screen and every server endpoint exactly once.
+- Merge /my-courses into dashboard: One fewer route; the student dashboard already lists enrolled courses with progress.
+````
+
+**Answer:** `Yes (Recommended)`
+
+**Q21**
+
+Asked after noting in chat that `AdminTest` has no attempt count or locked flag, so the client only learns of a lock from a 409.
+
+````text
+Q21 test builder (/admin/tests/$testId). Top: title + duration (1–180) form with Save; an Active switch, disabled with a reason when there are 0 questions. Below: question cards (text, options, correct one marked with icon + label) with Edit / Delete. Add/Edit opens a dialog: textarea, 2–6 option inputs via RHF useFieldArray (add/remove, min 2, max 6), a radio choosing the correct option (sent as correctOptionIndex), all Zod-checked. Delete asks for confirmation; deleting the last question of an active test shows the server's 409 message. The API exposes no 'locked' flag: should the plan add a small server step that returns `attemptCount` on AdminTest (with a test + openapi re-export), so the builder can show 'Questions are locked: N attempts exist' and hide edit controls up front?
+- Yes, add attemptCount (Recommended): Tiny server change in its own client-prep step (DTO + test + openapi:export). Locked state is visible before anyone clicks; 409 handling stays as a fallback.
+- No server change: Keep edit controls; show the server's 409 'questions are locked' message in the dialog when it happens.
+````
+
+**Answer:** `No server change`
+
+**Q22**
+
+````text
+Q22 structure, commands, env. client/: vite.config.ts (tanstackRouter plugin before react(), @tailwindcss/vite, alias @ → src, server.proxy '/api' → API_TARGET ?? 'http://localhost:5000'), strict tsconfig, ESLint (typescript-eslint, react-hooks, react-refresh), Prettier + prettier-plugin-tailwindcss. src/: main.tsx, router.tsx (createRouter with context), routes/ (file-based), api/ (client.ts, schema.d.ts, errors.ts), features/<auth|courses|enrollments|tests|attempts|dashboard>/ (keys.ts, queries.ts, schemas.ts, components/), components/ui/ (shadcn/ReUI, owned), components/ (AppShell, LoadingState, EmptyState, ErrorState), lib/ (cn, time/offset helpers). Scripts: dev, build (tsc -b && vite build), preview, typecheck, lint, format, format:check, api:types. No .env and no VITE_ variables at all (nothing secret or configurable reaches the bundle); the only knob is the optional API_TARGET read by vite.config on the Node side.
+- Yes (Recommended): Feature folders mirror the server modules, so the live round can trace a screen to its endpoint quickly.
+- Type-based folders: src/hooks, src/pages, src/services instead of feature folders.
+````
+
+**Answer:** `Type-based folders`
+
+**Q23**
+
+````text
+Q23 type-based layout, concretely: src/routes/ (file-based pages, thin: loader + layout), src/components/ui/ (shadcn/ReUI, owned), src/components/<area>/ (layout/, courses/, tests/, admin/, common/ for Loading/Empty/Error states), src/hooks/ (Query hooks like useCourses/useEnroll, plus useCountdown and useAutosave), src/services/ (api client, ApiError, one file per resource with typed calls, queryKeys.ts), src/schemas/ (Zod form schemas), src/types/ (generated schema.d.ts + aliases), src/lib/ (cn, clock offset). Rest of Q22 unchanged (config, scripts, no VITE_ vars, API_TARGET).
+- Yes, this layout (Recommended): Type-based as you chose; query keys centralised in services/queryKeys.ts instead of per feature.
+- Also a src/pages/ folder: Routes only import page components from src/pages/, keeping route files pure config.
+````
+
+**Answer:** `Yes, this layout (Recommended)`
+
+**Q24**
+
+````text
+Q24 manual E2E and screenshots. A 'Client manual E2E' table in docs/TESTING.md: ID, steps, expected, actual, pass/fail, screenshot. Run on `npm run seed` + `npm run seed:demo` data, with a 1-minute test added for timer cases. About 30 cases: auth (register, wrong password, guard redirect + return to `redirect`, logout, role redirect), catalogue/enroll/duplicate, take (autosave indicator, reload resume, offline banner via DevTools, under-1-min warning, auto-submit at 0, double submit), result + review, admin CRUD, status toggle, delete-guard 409, activate-with-0 409, question lock 409, attempts list, both dashboards. Screenshots: docs/screenshots/NN-area-state.png at 1280px, plus ~5 key screens at 375px. Who runs it: each client step's session drives the built-in browser to try its own pages, and the final pass fills 'actual' + screenshots; you re-check before submission.
+- Yes (Recommended): Evidence-style like the server's TESTING.md; 'actual' is only ever what was really observed.
+- You run it yourself: Claude writes the checklist; you execute it and take screenshots.
+````
+
+**Answer:** `Yes (Recommended)`
+
+**Q25**
+
+````text
+Q25 client step split (one 'start step N' per Sonnet session; each ends with typecheck + lint + build green and its pages tried in the browser against demo data): 11 scaffold (Vite, Tailwind v4 tokens, Nunito, shadcn init + @reui registry, Button variants, router plugin + root/404, QueryClient, openapi-typescript + openapi-fetch client + ApiError, proxy check via /api/health); 12 auth + shell (login/register, me, guards, layouts, logout, global 401, Sonner); 13 student catalogue, course detail, enroll, my courses, student dashboard; 14 test taking (list, start confirm, questionnaire, autosave, timer, auto-submit, blocker, result); 15 results history + review; 16 admin courses (table, form, status, delete guard, detail tabs, enrolled students); 17 admin tests builder, attempts list, admin dashboard; 18 polish + E2E checklist + screenshots + full README. Then 'Final' as already in PLAN.md.
+- Yes, steps 11–18 (Recommended): Each step is one screen family, small enough for a cheaper session to finish and you to review.
+- Admin before student: Swap so 16–17 come right after auth; the demo seed already provides tests, so either order works.
+````
+
+**Answer:** `Yes, steps 11–18 (Recommended)`
+
+The plan was then presented for review and approved.
+
+**Produced:** Client section in `docs/DECISIONS.md`; corrected, AA-checked `client/DESIGN.md` with credit and a changes table, the original kept verbatim in `client/DESIGN.source.md`; `client/AGENTS.md`; client steps 11 to 18 in `docs/PLAN.md`; README design credit, client stack and known limitations. No code.
