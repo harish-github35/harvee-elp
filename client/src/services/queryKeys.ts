@@ -16,6 +16,9 @@ export const queryKeys = {
   tests: {
     all: ['tests'] as const,
     mine: ['tests', 'mine'] as const,
+    detail: (id: string) => ['tests', 'detail', id] as const,
+    attempts: (id: string, params: { page: number; status?: 'in_progress' | 'submitted' }) =>
+      ['tests', 'attempts', id, params] as const,
   },
   attempts: {
     all: ['attempts'] as const,

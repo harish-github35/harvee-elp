@@ -1,8 +1,7 @@
 import type { AdminCourse, EnrolledStudent, Page, PageMeta } from '@/types/api';
 import type { components } from '@/types/schema';
 
-import { api, unwrap } from './api';
-import { ApiError } from './errors';
+import { api, expectNoContent, unwrap } from './api';
 
 export type CourseStatus = AdminCourse['status'];
 export type AdminTestSummary = components['schemas']['AdminTestSummary'];
@@ -42,22 +41,7 @@ export async function setCourseStatus(id: string, status: CourseStatus) {
 
 /** 204 on success; 409 "disable it instead" when the course has enrollments or tests. */
 export async function deleteCourse(id: string): Promise<void> {
-  let result;
-  try {
-    result = await api.DELETE('/api/courses/{id}', { params: { path: { id } } });
-  } catch {
-    throw new ApiError(0, 'NETWORK_ERROR', 'Cannot reach the server. Check your connection.');
-  }
-  if (!result.response.ok) {
-    const e = (
-      result.error as { error?: { code?: ApiError['code']; message?: string } } | undefined
-    )?.error;
-    throw new ApiError(
-      result.response.status,
-      e?.code ?? 'INTERNAL_ERROR',
-      e?.message ?? 'Could not delete.',
-    );
-  }
+  await expectNoContent(api.DELETE('/api/courses/{id}', { params: { path: { id } } }));
 }
 
 export async function listCourseTests(courseId: string): Promise<AdminTestSummary[]> {

@@ -1128,3 +1128,16 @@ start step 12 and run until step 18. commit code after completing each step.
 ````
 
 **Produced:** `/admin/courses` (table, status filter in the URL, enable/disable, delete with confirm and the server's 409 message), `/admin/courses/new` and `/admin/courses/$courseId/edit` (RHF + Zod, http(s) thumbnail URL, unique-title 409 on the field, empty URL removes the thumbnail), `/admin/courses/$courseId` with Tests and Enrolled students (progress) tabs; Radix state variants (`data-open`, `data-active`, `data-horizontal`, ...) added to `index.css` so the radix-nova components style correctly; shadcn table, tabs, textarea.
+
+---
+
+## Step 17: Admin tests and dashboard
+
+**Category:** `initial`
+**Prompt:** (the same single prompt covered steps 12 to 18)
+
+````text
+start step 12 and run until step 18. commit code after completing each step.
+````
+
+**Produced:** "New test" dialog on the course Tests tab; `/admin/tests/$testId` builder (details form, Active switch disabled with a reason at 0 questions, question cards with Edit/Delete, add/edit dialog with `useFieldArray` 2 to 6 options and a correct-option radio sent as `correctOptionIndex`, delete test; question-lock and last-question 409s show the server's message); `/admin/tests/$testId/attempts` (status filter, scores, auto-submitted); `/admin` dashboard (counts, recent enrollments and submissions); shadcn dialog and switch.

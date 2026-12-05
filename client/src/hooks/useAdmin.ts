@@ -8,6 +8,8 @@ import {
   listEnrolledStudents,
   type CourseStatus,
 } from '@/services/adminCourses';
+import { getTest, listTestAttempts, type AttemptStatus } from '@/services/adminTests';
+import { getAdminDashboard } from '@/services/dashboard';
 import { queryKeys } from '@/services/queryKeys';
 
 export const adminCoursesQuery = (page: number, status?: CourseStatus) =>
@@ -44,3 +46,19 @@ export function useInvalidate() {
     [queryClient],
   );
 }
+
+export const adminTestQuery = (id: string) =>
+  queryOptions({ queryKey: queryKeys.tests.detail(id), queryFn: () => getTest(id) });
+
+export const testAttemptsQuery = (testId: string, page: number, status?: AttemptStatus) =>
+  queryOptions({
+    queryKey: queryKeys.tests.attempts(testId, { page, status }),
+    queryFn: () => listTestAttempts(testId, page, status),
+    refetchOnWindowFocus: 'always',
+  });
+
+export const adminDashboardQuery = queryOptions({
+  queryKey: queryKeys.dashboard.admin,
+  queryFn: getAdminDashboard,
+  refetchOnWindowFocus: 'always',
+});

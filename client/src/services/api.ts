@@ -33,3 +33,24 @@ export async function unwrap<T>(
   }
   return { data: data.data, meta: data.meta };
 }
+
+/** For 204 endpoints (delete): resolves on success, otherwise throws ApiError like `unwrap`. */
+export async function expectNoContent(call: Promise<{ error?: unknown; response: Response }>) {
+  let result: { error?: unknown; response: Response };
+  try {
+    result = await call;
+  } catch {
+    throw new ApiError(0, 'NETWORK_ERROR', 'Cannot reach the server. Check your connection.');
+  }
+  if (!result.response.ok) {
+    const e = (
+      result.error as { error?: { code?: ApiErrorCode; message?: string; details?: unknown } }
+    )?.error;
+    throw new ApiError(
+      result.response.status,
+      e?.code ?? 'INTERNAL_ERROR',
+      e?.message ?? 'Something went wrong.',
+      e?.details,
+    );
+  }
+}

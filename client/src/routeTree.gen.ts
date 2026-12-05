@@ -27,6 +27,8 @@ import { Route as AdminAdminCoursesNewRouteImport } from './routes/_admin/admin/
 import { Route as StudentTestsTestIdTakeRouteImport } from './routes/_student/tests/$testId/take'
 import { Route as AdminAdminCoursesCourseIdIndexRouteImport } from './routes/_admin/admin/courses/$courseId/index'
 import { Route as AdminAdminCoursesCourseIdEditRouteImport } from './routes/_admin/admin/courses/$courseId/edit'
+import { Route as AdminAdminTestsTestIdIndexRouteImport } from './routes/_admin/admin/tests/$testId/index'
+import { Route as AdminAdminTestsTestIdAttemptsRouteImport } from './routes/_admin/admin/tests/$testId/attempts'
 
 const AdminRoute = AdminRouteImport.update({
   id: '/_admin',
@@ -117,6 +119,18 @@ const AdminAdminCoursesCourseIdEditRoute =
     path: '/admin/courses/$courseId/edit',
     getParentRoute: () => AdminRoute,
   } as any)
+const AdminAdminTestsTestIdIndexRoute =
+  AdminAdminTestsTestIdIndexRouteImport.update({
+    id: '/admin/tests/$testId/',
+    path: '/admin/tests/$testId/',
+    getParentRoute: () => AdminRoute,
+  } as any)
+const AdminAdminTestsTestIdAttemptsRoute =
+  AdminAdminTestsTestIdAttemptsRouteImport.update({
+    id: '/admin/tests/$testId/attempts',
+    path: '/admin/tests/$testId/attempts',
+    getParentRoute: () => AdminRoute,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof StudentIndexRoute
@@ -133,7 +147,9 @@ export interface FileRoutesByFullPath {
   '/tests/$testId/take': typeof StudentTestsTestIdTakeRoute
   '/admin/courses/': typeof AdminAdminCoursesIndexRoute
   '/admin/courses/$courseId/edit': typeof AdminAdminCoursesCourseIdEditRoute
+  '/admin/tests/$testId/attempts': typeof AdminAdminTestsTestIdAttemptsRoute
   '/admin/courses/$courseId/': typeof AdminAdminCoursesCourseIdIndexRoute
+  '/admin/tests/$testId/': typeof AdminAdminTestsTestIdIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof StudentIndexRoute
@@ -150,7 +166,9 @@ export interface FileRoutesByTo {
   '/tests/$testId/take': typeof StudentTestsTestIdTakeRoute
   '/admin/courses': typeof AdminAdminCoursesIndexRoute
   '/admin/courses/$courseId/edit': typeof AdminAdminCoursesCourseIdEditRoute
+  '/admin/tests/$testId/attempts': typeof AdminAdminTestsTestIdAttemptsRoute
   '/admin/courses/$courseId': typeof AdminAdminCoursesCourseIdIndexRoute
+  '/admin/tests/$testId': typeof AdminAdminTestsTestIdIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -171,7 +189,9 @@ export interface FileRoutesById {
   '/_student/tests/$testId/take': typeof StudentTestsTestIdTakeRoute
   '/_admin/admin/courses/': typeof AdminAdminCoursesIndexRoute
   '/_admin/admin/courses/$courseId/edit': typeof AdminAdminCoursesCourseIdEditRoute
+  '/_admin/admin/tests/$testId/attempts': typeof AdminAdminTestsTestIdAttemptsRoute
   '/_admin/admin/courses/$courseId/': typeof AdminAdminCoursesCourseIdIndexRoute
+  '/_admin/admin/tests/$testId/': typeof AdminAdminTestsTestIdIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -190,7 +210,9 @@ export interface FileRouteTypes {
     | '/tests/$testId/take'
     | '/admin/courses/'
     | '/admin/courses/$courseId/edit'
+    | '/admin/tests/$testId/attempts'
     | '/admin/courses/$courseId/'
+    | '/admin/tests/$testId/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -207,7 +229,9 @@ export interface FileRouteTypes {
     | '/tests/$testId/take'
     | '/admin/courses'
     | '/admin/courses/$courseId/edit'
+    | '/admin/tests/$testId/attempts'
     | '/admin/courses/$courseId'
+    | '/admin/tests/$testId'
   id:
     | '__root__'
     | '/_admin'
@@ -227,7 +251,9 @@ export interface FileRouteTypes {
     | '/_student/tests/$testId/take'
     | '/_admin/admin/courses/'
     | '/_admin/admin/courses/$courseId/edit'
+    | '/_admin/admin/tests/$testId/attempts'
     | '/_admin/admin/courses/$courseId/'
+    | '/_admin/admin/tests/$testId/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -364,6 +390,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AdminAdminCoursesCourseIdEditRouteImport
       parentRoute: typeof AdminRoute
     }
+    '/_admin/admin/tests/$testId/': {
+      id: '/_admin/admin/tests/$testId/'
+      path: '/admin/tests/$testId'
+      fullPath: '/admin/tests/$testId/'
+      preLoaderRoute: typeof AdminAdminTestsTestIdIndexRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/_admin/admin/tests/$testId/attempts': {
+      id: '/_admin/admin/tests/$testId/attempts'
+      path: '/admin/tests/$testId/attempts'
+      fullPath: '/admin/tests/$testId/attempts'
+      preLoaderRoute: typeof AdminAdminTestsTestIdAttemptsRouteImport
+      parentRoute: typeof AdminRoute
+    }
   }
 }
 
@@ -372,7 +412,9 @@ interface AdminRouteChildren {
   AdminAdminCoursesNewRoute: typeof AdminAdminCoursesNewRoute
   AdminAdminCoursesIndexRoute: typeof AdminAdminCoursesIndexRoute
   AdminAdminCoursesCourseIdEditRoute: typeof AdminAdminCoursesCourseIdEditRoute
+  AdminAdminTestsTestIdAttemptsRoute: typeof AdminAdminTestsTestIdAttemptsRoute
   AdminAdminCoursesCourseIdIndexRoute: typeof AdminAdminCoursesCourseIdIndexRoute
+  AdminAdminTestsTestIdIndexRoute: typeof AdminAdminTestsTestIdIndexRoute
 }
 
 const AdminRouteChildren: AdminRouteChildren = {
@@ -380,7 +422,9 @@ const AdminRouteChildren: AdminRouteChildren = {
   AdminAdminCoursesNewRoute: AdminAdminCoursesNewRoute,
   AdminAdminCoursesIndexRoute: AdminAdminCoursesIndexRoute,
   AdminAdminCoursesCourseIdEditRoute: AdminAdminCoursesCourseIdEditRoute,
+  AdminAdminTestsTestIdAttemptsRoute: AdminAdminTestsTestIdAttemptsRoute,
   AdminAdminCoursesCourseIdIndexRoute: AdminAdminCoursesCourseIdIndexRoute,
+  AdminAdminTestsTestIdIndexRoute: AdminAdminTestsTestIdIndexRoute,
 }
 
 const AdminRouteWithChildren = AdminRoute._addFileChildren(AdminRouteChildren)
