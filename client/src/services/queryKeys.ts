@@ -1,4 +1,25 @@
 /** All Query keys live here. Invalidate by prefix (see DECISIONS.md). */
 export const queryKeys = {
   auth: { me: ['auth', 'me'] as const },
+  courses: {
+    all: ['courses'] as const,
+    list: (params: { page: number; status?: 'enabled' | 'disabled' }) =>
+      ['courses', 'list', params] as const,
+    detail: (id: string) => ['courses', 'detail', id] as const,
+  },
+  enrollments: {
+    all: ['enrollments'] as const,
+    mine: ['enrollments', 'mine'] as const,
+  },
+  tests: {
+    all: ['tests'] as const,
+    mine: ['tests', 'mine'] as const,
+  },
+  attempts: {
+    all: ['attempts'] as const,
+  },
+  dashboard: {
+    all: ['dashboard'] as const,
+    me: ['dashboard', 'me'] as const,
+  },
 };

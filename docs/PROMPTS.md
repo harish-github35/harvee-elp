@@ -1076,3 +1076,16 @@ start step 12 and run until step 18. commit code after completing each step.
 ````
 
 **Produced:** Login and register pages (RHF + Zod, server errors on fields, 409 on email), `['auth','me']` root guard, `_auth`/`_student`/`_admin` layouts with safe `redirect`, AppShell (role nav, user menu, sheet below md), logout, global 401 handling, Sonner, Loading/Empty/Error states and route error component; shadcn input, label, dropdown-menu, sheet, sonner, skeleton.
+
+---
+
+## Step 13: Student catalogue and dashboard
+
+**Category:** `initial`
+**Prompt:** (the same single prompt covered steps 12 to 18)
+
+````text
+start step 12 and run until step 18. commit code after completing each step.
+````
+
+**Produced:** `/courses` (paginated catalogue, enrolled marker), `/courses/$courseId` (enrol, enrolled state, 409 message, the course's active tests with status, `notFound` for disabled or missing courses), `/my-courses` (progress bars), `/` student dashboard (totals, course progress, recent results); course, enrollment, test and dashboard services and query keys.
