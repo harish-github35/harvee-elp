@@ -1050,3 +1050,16 @@ Q25 client step split (one 'start step N' per Sonnet session; each ends with typ
 The plan was then presented for review and approved.
 
 **Produced:** Client section in `docs/DECISIONS.md`; corrected, AA-checked `client/DESIGN.md` with credit and a changes table, the original kept verbatim in `client/DESIGN.source.md`; `client/AGENTS.md`; client steps 11 to 18 in `docs/PLAN.md`; README design credit, client stack and known limitations. No code.
+
+---
+
+## Step 11: Client scaffold
+
+**Category:** `initial`
+**Prompt:**
+
+````text
+start step 11
+````
+
+**Produced:** `client/` scaffold: Vite 8 + React 19 + TS strict, Tailwind v4 with DESIGN.md tokens, Nunito link, ESLint/Prettier, shadcn (radix-nova) + `@reui` registry with pressable Button variants, file-based router with root route and 404, QueryClient + router context, `api:types` + openapi-fetch client with `unwrap()`/`ApiError`, `/api` Vite proxy, temporary health page.

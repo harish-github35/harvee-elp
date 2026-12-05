@@ -1,0 +1,8 @@
+node_modules
+dist
+src/routeTree.gen.ts
+src/types/schema.d.ts
+package-lock.json
+DESIGN.source.md
+AGENTS.md
+DESIGN.md

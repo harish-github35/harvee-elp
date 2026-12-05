@@ -1,0 +1,124 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+
+@custom-variant dark (&:is(.dark *));
+
+/* Tokens from client/DESIGN.md. Light theme only. */
+:root {
+  --background: #ffffff;
+  --foreground: #3c3c3c;
+  --card: #ffffff;
+  --card-foreground: #3c3c3c;
+  --popover: #ffffff;
+  --popover-foreground: #3c3c3c;
+  --primary: #58cc02;
+  --primary-foreground: #132a00;
+  --primary-shadow: #58a700;
+  --primary-strong: #2b7a0b;
+  --secondary: #ffffff;
+  --secondary-foreground: #3c3c3c;
+  --muted: #f7f7f7;
+  --muted-foreground: #6b6b6b;
+  --accent: #f7f7f7;
+  --accent-foreground: #3c3c3c;
+  --destructive: #c81e1e;
+  --destructive-foreground: #ffffff;
+  --destructive-shadow: #9b1717;
+  --border: #e5e5e5;
+  --input: #e5e5e5;
+  --ring: #2b7a0b;
+  --success: #2b7a0b;
+  --success-surface: #d7ffb8;
+  --success-border: #58cc02;
+  --error-surface: #ffdfe0;
+  --warning: #ffc800;
+  --warning-foreground: #3c3c3c;
+  --info: #0a6fa8;
+  --disabled: #e5e5e5;
+  --decor: #1cb0f6;
+  --radius: 0.75rem; /* 12px controls */
+  --radius-card: 1rem; /* 16px cards */
+}
+
+@theme inline {
+  --font-sans: 'Nunito', ui-sans-serif, system-ui, sans-serif;
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary-shadow: var(--primary-shadow);
+  --color-primary-strong: var(--primary-strong);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-destructive-shadow: var(--destructive-shadow);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-success: var(--success);
+  --color-success-surface: var(--success-surface);
+  --color-success-border: var(--success-border);
+  --color-error-surface: var(--error-surface);
+  --color-warning: var(--warning);
+  --color-warning-foreground: var(--warning-foreground);
+  --color-info: var(--info);
+  --color-disabled: var(--disabled);
+  --color-decor: var(--decor);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: var(--radius-card);
+  --radius-2xl: var(--radius-card);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    color-scheme: light;
+  }
+  body {
+    @apply bg-background text-foreground font-sans text-base font-medium;
+    line-height: 1.5;
+  }
+  h1 {
+    @apply text-[32px] leading-[1.2] font-extrabold;
+  }
+  h2 {
+    @apply text-2xl leading-tight font-extrabold;
+  }
+  h3 {
+    @apply text-xl leading-snug font-bold;
+  }
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
+}
+
+/* Eyebrow label from DESIGN.md */
+@utility label-caps {
+  font-size: 15px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}
