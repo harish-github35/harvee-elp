@@ -1063,3 +1063,16 @@ start step 11
 ````
 
 **Produced:** `client/` scaffold: Vite 8 + React 19 + TS strict, Tailwind v4 with DESIGN.md tokens, Nunito link, ESLint/Prettier, shadcn (radix-nova) + `@reui` registry with pressable Button variants, file-based router with root route and 404, QueryClient + router context, `api:types` + openapi-fetch client with `unwrap()`/`ApiError`, `/api` Vite proxy, temporary health page.
+
+---
+
+## Step 12: Auth + app shell
+
+**Category:** `initial`
+**Prompt:**
+
+````text
+start step 12 and run until step 18. commit code after completing each step.
+````
+
+**Produced:** Login and register pages (RHF + Zod, server errors on fields, 409 on email), `['auth','me']` root guard, `_auth`/`_student`/`_admin` layouts with safe `redirect`, AppShell (role nav, user menu, sheet below md), logout, global 401 handling, Sonner, Loading/Empty/Error states and route error component; shadcn input, label, dropdown-menu, sheet, sonner, skeleton.

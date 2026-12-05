@@ -16,6 +16,9 @@ const buttonVariants = cva(
         default: 'border-primary-shadow bg-primary text-primary-foreground hover:bg-primary/90',
         secondary:
           'border-2 border-b-4 border-border bg-secondary text-secondary-foreground hover:bg-muted',
+        // Alias used by the shadcn dialog components.
+        outline:
+          'border-2 border-b-4 border-border bg-secondary text-secondary-foreground hover:bg-muted',
         destructive:
           'border-destructive-shadow bg-destructive text-destructive-foreground hover:bg-destructive/90',
         ghost: 'border-b-0 text-primary-strong hover:bg-muted active:translate-y-0',
@@ -26,6 +29,7 @@ const buttonVariants = cva(
         sm: 'min-h-11 px-3',
         lg: 'min-h-14 px-6',
         icon: 'size-12 px-0',
+        'icon-sm': 'size-11 min-h-11 border-b-0 px-0 active:translate-y-0',
       },
     },
     defaultVariants: { variant: 'default', size: 'default' },
