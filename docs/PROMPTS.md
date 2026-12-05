@@ -663,3 +663,16 @@ start step 5
 ````
 
 **Produced:** Enrollment model (unique `(student, course)`), `POST /api/enrollments`, `GET /api/enrollments/me`, admin `GET /api/courses/:id/enrollments`, course delete returns 409 "disable it instead" when enrollments exist, OpenAPI entries, and 19 new tests.
+
+---
+
+## Step 6: Test management (admin)
+
+**Category:** `follow-up`
+**Prompt:**
+
+````text
+start step 6
+````
+
+**Produced:** Test model with embedded questions (server-generated option ids), admin test CRUD, question add/replace/delete, activate rule (409 with 0 questions), question lock and delete guard once attempts exist (via a new Attempt model), course delete guard now counts tests, OpenAPI entries, and 71 new tests.

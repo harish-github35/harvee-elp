@@ -104,7 +104,7 @@ registry.registerPath({
     401: errorResponse('Not signed in'),
     403: errorResponse('Not an admin'),
     404: errorResponse('Not found'),
-    409: errorResponse('The course has enrollments; disable it instead'),
+    409: errorResponse('The course has enrollments or tests; disable it instead'),
   },
 });
 
@@ -112,8 +112,7 @@ registry.registerPath({
   method: 'delete',
   path: '/api/courses/{id}',
   summary: 'Delete a course (admin)',
-  description:
-    'Returns 409 "disable it instead" if the course has enrollments (tests are added to this guard in Step 6).',
+  description: 'Returns 409 "disable it instead" if the course has enrollments or tests.',
   tags: ['Courses'],
   security,
   request: { params: idParamsSchema },

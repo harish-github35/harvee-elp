@@ -1,6 +1,7 @@
 import { AppError } from '../../lib/errors.js';
 import type { Role } from '../auth/user.model.js';
 import { courseHasEnrollments } from '../enrollments/enrollment.service.js';
+import { courseHasTests } from '../tests/test.service.js';
 import type { CreateCourseInput, ListQuery, UpdateCourseInput } from './course.dto.js';
 import { Course, type CourseDoc, type CourseStatus } from './course.model.js';
 
@@ -73,11 +74,11 @@ export async function setCourseStatus(id: string, status: CourseStatus): Promise
   return course;
 }
 
-/** 409 if students are enrolled (or, from Step 6, if tests exist): disable the course instead. */
+/** 409 if the course has enrollments or tests: disable it instead. */
 export async function deleteCourse(id: string): Promise<void> {
-  if (await courseHasEnrollments(id)) {
+  if ((await courseHasEnrollments(id)) || (await courseHasTests(id))) {
     throw AppError.conflict(
-      'This course has enrolled students and cannot be deleted. Disable it instead.',
+      'This course has enrollments or tests and cannot be deleted. Disable it instead.',
     );
   }
   const deleted = await Course.findByIdAndDelete(id);

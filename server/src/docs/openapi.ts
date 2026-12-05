@@ -4,6 +4,7 @@ import { registry } from './registry.js';
 import '../modules/auth/auth.openapi.js';
 import '../modules/courses/course.openapi.js';
 import '../modules/enrollments/enrollment.openapi.js';
+import '../modules/tests/test.openapi.js';
 
 export function generateOpenApiDocument() {
   return new OpenApiGeneratorV31(registry.definitions).generateDocument({
