@@ -1,6 +1,8 @@
 import { trusted } from 'mongoose';
 import { AppError } from '../../lib/errors.js';
 import { User, type UserDoc } from '../auth/user.model.js';
+import { finalizeExpired } from '../attempts/finalize.js';
+import { loadProgress, type RawProgress } from '../attempts/progress.js';
 import { Course, type CourseDoc } from '../courses/course.model.js';
 import type { ListEnrolledQuery } from './enrollment.dto.js';
 import { Enrollment, type EnrollmentDoc } from './enrollment.model.js';
@@ -48,8 +50,13 @@ export async function listMyCourses(
 export async function listEnrolledStudents(
   courseId: string,
   query: ListEnrolledQuery,
-): Promise<{ rows: { enrollment: EnrollmentDoc; student: UserDoc }[]; total: number }> {
+): Promise<{
+  rows: { enrollment: EnrollmentDoc; student: UserDoc; progress: RawProgress }[];
+  total: number;
+}> {
   if (!(await Course.exists({ _id: courseId }))) throw AppError.notFound('Course not found');
+  // Progress counts submitted attempts, so finalize expired ones (all students) first.
+  await finalizeExpired();
 
   const [enrollments, total] = await Promise.all([
     Enrollment.find({ course: courseId })
@@ -61,10 +68,16 @@ export async function listEnrolledStudents(
   const students = await User.find({ _id: trusted({ $in: enrollments.map((e) => e.student) }) });
   const byId = new Map(students.map((u) => [u.id as string, u]));
 
-  const rows: { enrollment: EnrollmentDoc; student: UserDoc }[] = [];
+  const progressOf = await loadProgress(
+    students.map((u) => u.id as string),
+    [courseId],
+  );
+
+  const rows: { enrollment: EnrollmentDoc; student: UserDoc; progress: RawProgress }[] = [];
   for (const enrollment of enrollments) {
     const student = byId.get(enrollment.student.toString());
-    if (student) rows.push({ enrollment, student });
+    if (student)
+      rows.push({ enrollment, student, progress: progressOf(student.id as string, courseId) });
   }
   return { rows, total };
 }

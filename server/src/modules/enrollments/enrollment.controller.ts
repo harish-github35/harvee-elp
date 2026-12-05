@@ -32,7 +32,7 @@ export const listForCourse: RequestHandler = async (req, res) => {
   const { rows, total } = await enrollmentService.listEnrolledStudents(id, query);
   sendData(
     res,
-    rows.map((r) => toEnrolledStudentDto(r.enrollment, r.student)),
+    rows.map((r) => toEnrolledStudentDto(r.enrollment, r.student, r.progress)),
     { page: query.page, limit: query.limit, total },
   );
 };

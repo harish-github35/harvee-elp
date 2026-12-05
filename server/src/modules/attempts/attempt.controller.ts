@@ -2,6 +2,8 @@ import type { Request, RequestHandler } from 'express';
 import { sendData } from '../../lib/respond.js';
 import { toResultDto, toStartDto, type AnswerInput, type SubmitInput } from './attempt.dto.js';
 import * as attemptService from './attempt.service.js';
+import * as historyService from './history.service.js';
+import type { HistoryQuery, TestAttemptsQuery } from './history.dto.js';
 
 // requireAuth + requireRole('student') guarantee req.user; validate() guarantees req.valid.
 const studentId = (req: Request): string => req.user!.id as string;
@@ -35,4 +37,21 @@ export const submit: RequestHandler = async (req, res) => {
     req.valid.body as SubmitInput,
   );
   sendData(res, toResultDto(attempt));
+};
+
+export const listMine: RequestHandler = async (req, res) => {
+  const query = req.valid.query as HistoryQuery;
+  const { items, total } = await historyService.listMyResults(studentId(req), query);
+  sendData(res, items, { page: query.page, limit: query.limit, total });
+};
+
+export const review: RequestHandler = async (req, res) => {
+  sendData(res, await historyService.getReview(studentId(req), idParam(req)));
+};
+
+// Admin: attempts on one test.
+export const listForTest: RequestHandler = async (req, res) => {
+  const query = req.valid.query as TestAttemptsQuery;
+  const { items, total } = await historyService.listTestAttempts(idParam(req), query);
+  sendData(res, items, { page: query.page, limit: query.limit, total });
 };

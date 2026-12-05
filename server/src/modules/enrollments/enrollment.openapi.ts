@@ -55,7 +55,8 @@ registry.registerPath({
   method: 'get',
   path: '/api/courses/{id}/enrollments',
   summary: 'Students enrolled in a course (admin)',
-  description: 'Works for disabled courses too. Per-student progress is added in Step 8.',
+  description:
+    'Works for disabled courses too. Each student includes progress in this course (submitted attempts / active tests, and the average score).',
   tags: ['Enrollments'],
   security,
   request: { params: idParamsSchema, query: listEnrolledQuerySchema },

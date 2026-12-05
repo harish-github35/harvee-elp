@@ -8,6 +8,13 @@ import {
   startResponseSchema,
   submitBodySchema,
 } from './attempt.dto.js';
+import {
+  adminAttemptSchema,
+  historyQuerySchema,
+  resultItemSchema,
+  reviewSchema,
+  testAttemptsQuerySchema,
+} from './history.dto.js';
 
 const json = <T extends z.ZodType>(schema: T) => ({ 'application/json': { schema } });
 const security = [{ cookieAuth: [] }];
@@ -76,5 +83,64 @@ registry.registerPath({
     ...studentErrors,
     404: errorResponse('Not your attempt'),
     409: errorResponse('Already submitted'),
+  },
+});
+
+const pageMeta = z.object({ page: z.number(), limit: z.number(), total: z.number() });
+
+registry.registerPath({
+  method: 'get',
+  path: '/api/attempts/me',
+  summary: 'My results history (student)',
+  description:
+    'Submitted attempts, newest first. Expired attempts are finalized first. Results of a disabled course are hidden until it is re-enabled.',
+  tags: ['Results'],
+  security,
+  request: { query: historyQuerySchema },
+  responses: {
+    200: {
+      description: 'A page of results',
+      content: json(z.object({ data: z.array(resultItemSchema), meta: pageMeta })),
+    },
+    400: errorResponse('Invalid query'),
+    ...studentErrors,
+  },
+});
+
+registry.registerPath({
+  method: 'get',
+  path: '/api/attempts/{id}',
+  summary: 'Review a submitted attempt (student)',
+  description:
+    'Full review including the correct option of every question. Only available after submission (409 before), and only to the attempt’s owner (another student’s attempt is 404).',
+  tags: ['Results'],
+  security,
+  request: { params: idParamsSchema },
+  responses: {
+    200: { description: 'The review', content: json(z.object({ data: reviewSchema })) },
+    400: errorResponse('Invalid id'),
+    ...studentErrors,
+    404: errorResponse('Not your attempt'),
+    409: errorResponse('Not submitted yet'),
+  },
+});
+
+registry.registerPath({
+  method: 'get',
+  path: '/api/tests/{id}/attempts',
+  summary: 'Attempts on a test (admin)',
+  description: 'Every student’s attempt. All expired attempts are finalized first.',
+  tags: ['Results'],
+  security,
+  request: { params: idParamsSchema, query: testAttemptsQuerySchema },
+  responses: {
+    200: {
+      description: 'A page of attempts',
+      content: json(z.object({ data: z.array(adminAttemptSchema), meta: pageMeta })),
+    },
+    400: errorResponse('Invalid id or query'),
+    401: errorResponse('Not signed in'),
+    403: errorResponse('Not an admin'),
+    404: errorResponse('Test not found'),
   },
 });

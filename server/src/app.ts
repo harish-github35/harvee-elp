@@ -9,6 +9,7 @@ import { createErrorHandler, notFoundHandler } from './middleware/errorHandler.j
 import { globalLimiter } from './middleware/rateLimit.js';
 import { requireJson } from './middleware/requireJson.js';
 import { createAttemptRouter } from './modules/attempts/attempt.routes.js';
+import { createDashboardRouter } from './modules/dashboard/dashboard.routes.js';
 import { createAuthRouter } from './modules/auth/auth.routes.js';
 import { createCourseRouter } from './modules/courses/course.routes.js';
 import { createEnrollmentRouter } from './modules/enrollments/enrollment.routes.js';
@@ -60,6 +61,7 @@ export function createApp(options: AppOptions = {}): Express {
   app.use('/api', createEnrollmentRouter());
   app.use('/api', createTestRouter());
   app.use('/api', createAttemptRouter());
+  app.use('/api/dashboard', createDashboardRouter());
 
   extraRoutes?.(app);
 

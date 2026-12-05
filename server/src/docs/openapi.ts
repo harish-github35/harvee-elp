@@ -6,6 +6,7 @@ import '../modules/courses/course.openapi.js';
 import '../modules/enrollments/enrollment.openapi.js';
 import '../modules/tests/test.openapi.js';
 import '../modules/attempts/attempt.openapi.js';
+import '../modules/dashboard/dashboard.openapi.js';
 
 export function generateOpenApiDocument() {
   return new OpenApiGeneratorV31(registry.definitions).generateDocument({

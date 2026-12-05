@@ -689,3 +689,16 @@ start step 7
 ````
 
 **Produced:** Student test list, start/resume, autosave, submit (including late submit auto-finalize), pure scoring, `finalizeExpired`, OpenAPI entries, and 49 new tests including the leak guard.
+
+---
+
+## Step 8: History, review, progress, dashboards
+
+**Category:** `follow-up`
+**Prompt:**
+
+````text
+start step 8
+````
+
+**Produced:** `GET /api/attempts/me`, `GET /api/attempts/:id` (review), admin `GET /api/tests/:id/attempts`, progress calculation (also on the admin enrolled-students list), `GET /api/dashboard/admin` and `/me`, all finalizing expired attempts as specified, OpenAPI entries, and 33 new tests with known fixture numbers.
