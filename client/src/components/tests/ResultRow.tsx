@@ -1,3 +1,4 @@
+import { Link } from '@tanstack/react-router';
 import { Zap } from 'lucide-react';
 
 import { formatDateTime, formatPercent } from '@/lib/format';
@@ -8,7 +9,16 @@ export function ResultRow({ result }: { result: ResultItem }) {
   return (
     <li className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border-2 border-border p-4">
       <div className="min-w-0 space-y-0.5">
-        <h3 className="truncate text-lg">{result.test.title}</h3>
+        <h3 className="truncate text-lg">
+          <Link
+            to="/results/$attemptId"
+            params={{ attemptId: result.attemptId }}
+            className="underline-offset-4 hover:underline"
+            aria-label={`Review ${result.test.title}`}
+          >
+            {result.test.title}
+          </Link>
+        </h3>
         <p className="text-sm text-muted-foreground">
           {result.course.title} · {formatDateTime(result.submittedAt)}
         </p>

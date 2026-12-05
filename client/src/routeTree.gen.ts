@@ -19,6 +19,8 @@ import { Route as StudentMyCoursesRouteImport } from './routes/_student/my-cours
 import { Route as AdminAdminIndexRouteImport } from './routes/_admin/admin/index'
 import { Route as StudentCoursesIndexRouteImport } from './routes/_student/courses/index'
 import { Route as StudentCoursesCourseIdRouteImport } from './routes/_student/courses/$courseId'
+import { Route as StudentResultsIndexRouteImport } from './routes/_student/results/index'
+import { Route as StudentResultsAttemptIdRouteImport } from './routes/_student/results/$attemptId'
 import { Route as StudentTestsIndexRouteImport } from './routes/_student/tests/index'
 import { Route as StudentTestsTestIdTakeRouteImport } from './routes/_student/tests/$testId/take'
 
@@ -69,6 +71,16 @@ const StudentCoursesCourseIdRoute = StudentCoursesCourseIdRouteImport.update({
   path: '/courses/$courseId',
   getParentRoute: () => StudentRoute,
 } as any)
+const StudentResultsIndexRoute = StudentResultsIndexRouteImport.update({
+  id: '/results/',
+  path: '/results/',
+  getParentRoute: () => StudentRoute,
+} as any)
+const StudentResultsAttemptIdRoute = StudentResultsAttemptIdRouteImport.update({
+  id: '/results/$attemptId',
+  path: '/results/$attemptId',
+  getParentRoute: () => StudentRoute,
+} as any)
 const StudentTestsIndexRoute = StudentTestsIndexRouteImport.update({
   id: '/tests/',
   path: '/tests/',
@@ -86,8 +98,10 @@ export interface FileRoutesByFullPath {
   '/register': typeof AuthRegisterRoute
   '/my-courses': typeof StudentMyCoursesRoute
   '/courses/$courseId': typeof StudentCoursesCourseIdRoute
+  '/results/$attemptId': typeof StudentResultsAttemptIdRoute
   '/admin/': typeof AdminAdminIndexRoute
   '/courses/': typeof StudentCoursesIndexRoute
+  '/results/': typeof StudentResultsIndexRoute
   '/tests/': typeof StudentTestsIndexRoute
   '/tests/$testId/take': typeof StudentTestsTestIdTakeRoute
 }
@@ -97,8 +111,10 @@ export interface FileRoutesByTo {
   '/register': typeof AuthRegisterRoute
   '/my-courses': typeof StudentMyCoursesRoute
   '/courses/$courseId': typeof StudentCoursesCourseIdRoute
+  '/results/$attemptId': typeof StudentResultsAttemptIdRoute
   '/admin': typeof AdminAdminIndexRoute
   '/courses': typeof StudentCoursesIndexRoute
+  '/results': typeof StudentResultsIndexRoute
   '/tests': typeof StudentTestsIndexRoute
   '/tests/$testId/take': typeof StudentTestsTestIdTakeRoute
 }
@@ -112,8 +128,10 @@ export interface FileRoutesById {
   '/_student/my-courses': typeof StudentMyCoursesRoute
   '/_student/': typeof StudentIndexRoute
   '/_student/courses/$courseId': typeof StudentCoursesCourseIdRoute
+  '/_student/results/$attemptId': typeof StudentResultsAttemptIdRoute
   '/_admin/admin/': typeof AdminAdminIndexRoute
   '/_student/courses/': typeof StudentCoursesIndexRoute
+  '/_student/results/': typeof StudentResultsIndexRoute
   '/_student/tests/': typeof StudentTestsIndexRoute
   '/_student/tests/$testId/take': typeof StudentTestsTestIdTakeRoute
 }
@@ -125,8 +143,10 @@ export interface FileRouteTypes {
     | '/register'
     | '/my-courses'
     | '/courses/$courseId'
+    | '/results/$attemptId'
     | '/admin/'
     | '/courses/'
+    | '/results/'
     | '/tests/'
     | '/tests/$testId/take'
   fileRoutesByTo: FileRoutesByTo
@@ -136,8 +156,10 @@ export interface FileRouteTypes {
     | '/register'
     | '/my-courses'
     | '/courses/$courseId'
+    | '/results/$attemptId'
     | '/admin'
     | '/courses'
+    | '/results'
     | '/tests'
     | '/tests/$testId/take'
   id:
@@ -150,8 +172,10 @@ export interface FileRouteTypes {
     | '/_student/my-courses'
     | '/_student/'
     | '/_student/courses/$courseId'
+    | '/_student/results/$attemptId'
     | '/_admin/admin/'
     | '/_student/courses/'
+    | '/_student/results/'
     | '/_student/tests/'
     | '/_student/tests/$testId/take'
   fileRoutesById: FileRoutesById
@@ -234,6 +258,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof StudentCoursesCourseIdRouteImport
       parentRoute: typeof StudentRoute
     }
+    '/_student/results/': {
+      id: '/_student/results/'
+      path: '/results'
+      fullPath: '/results/'
+      preLoaderRoute: typeof StudentResultsIndexRouteImport
+      parentRoute: typeof StudentRoute
+    }
+    '/_student/results/$attemptId': {
+      id: '/_student/results/$attemptId'
+      path: '/results/$attemptId'
+      fullPath: '/results/$attemptId'
+      preLoaderRoute: typeof StudentResultsAttemptIdRouteImport
+      parentRoute: typeof StudentRoute
+    }
     '/_student/tests/': {
       id: '/_student/tests/'
       path: '/tests'
@@ -277,7 +315,9 @@ interface StudentRouteChildren {
   StudentMyCoursesRoute: typeof StudentMyCoursesRoute
   StudentIndexRoute: typeof StudentIndexRoute
   StudentCoursesCourseIdRoute: typeof StudentCoursesCourseIdRoute
+  StudentResultsAttemptIdRoute: typeof StudentResultsAttemptIdRoute
   StudentCoursesIndexRoute: typeof StudentCoursesIndexRoute
+  StudentResultsIndexRoute: typeof StudentResultsIndexRoute
   StudentTestsIndexRoute: typeof StudentTestsIndexRoute
   StudentTestsTestIdTakeRoute: typeof StudentTestsTestIdTakeRoute
 }
@@ -286,7 +326,9 @@ const StudentRouteChildren: StudentRouteChildren = {
   StudentMyCoursesRoute: StudentMyCoursesRoute,
   StudentIndexRoute: StudentIndexRoute,
   StudentCoursesCourseIdRoute: StudentCoursesCourseIdRoute,
+  StudentResultsAttemptIdRoute: StudentResultsAttemptIdRoute,
   StudentCoursesIndexRoute: StudentCoursesIndexRoute,
+  StudentResultsIndexRoute: StudentResultsIndexRoute,
   StudentTestsIndexRoute: StudentTestsIndexRoute,
   StudentTestsTestIdTakeRoute: StudentTestsTestIdTakeRoute,
 }

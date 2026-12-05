@@ -23,6 +23,7 @@ import { Button, buttonVariants } from '@/components/ui/button';
 import { useAutosave } from '@/hooks/useAutosave';
 import { useCountdown } from '@/hooks/useCountdown';
 import { useOnlineStatus } from '@/hooks/useOnlineStatus';
+import { myTestsQuery } from '@/hooks/useStudent';
 import { plural } from '@/lib/format';
 import { LETTERS } from '@/lib/letters';
 import { startTest, submitAttempt } from '@/services/attempts';
@@ -54,6 +55,9 @@ export const Route = createFileRoute('/_student/tests/$testId/take')({
       if (err instanceof ApiError && err.status === 409) {
         toast.info('You have already submitted this test.');
         await invalidate();
+        const tests = await context.queryClient.fetchQuery(myTestsQuery);
+        const attemptId = tests.find((t) => t.id === params.testId)?.attemptId;
+        if (attemptId) throw redirect({ to: '/results/$attemptId', params: { attemptId } });
         throw redirect({ to: '/tests' });
       }
       if (err instanceof ApiError && [400, 403, 404].includes(err.status)) throw notFound();
@@ -122,7 +126,7 @@ function TakeTestPage() {
       if (err instanceof ApiError && err.status === 409) {
         toast.info('This test was already submitted.');
         await queryClient.invalidateQueries({ queryKey: queryKeys.tests.all });
-        await navigate({ to: '/tests' });
+        await navigate({ to: '/results/$attemptId', params: { attemptId: attempt.id } });
         return;
       }
       submittedRef.current = false;
@@ -199,9 +203,18 @@ function TakeTestPage() {
         result={result}
         timeUp={timeUp}
         actions={
-          <Link to="/tests" className={buttonVariants({ variant: 'secondary' })}>
-            Back to tests
-          </Link>
+          <>
+            <Link
+              to="/results/$attemptId"
+              params={{ attemptId: result.attemptId }}
+              className={buttonVariants()}
+            >
+              Review answers
+            </Link>
+            <Link to="/tests" className={buttonVariants({ variant: 'secondary' })}>
+              Back to tests
+            </Link>
+          </>
         }
       />
     );

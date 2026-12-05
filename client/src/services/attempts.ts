@@ -1,5 +1,14 @@
 import { timed } from '@/lib/clock';
-import type { AnswerInput, SavedAnswer, StartTestResponse, SubmitResult } from '@/types/api';
+import type {
+  AnswerInput,
+  AttemptReview,
+  Page,
+  PageMeta,
+  ResultItem,
+  SavedAnswer,
+  StartTestResponse,
+  SubmitResult,
+} from '@/types/api';
 
 import { api, unwrap } from './api';
 
@@ -41,4 +50,20 @@ export async function submitAttempt(
       }),
     )
   ).data;
+}
+
+export const RESULTS_PAGE_SIZE = 10;
+
+/** The student's submitted attempts, newest first. */
+export async function listMyResults(page: number): Promise<Page<ResultItem>> {
+  const { data, meta } = await unwrap(
+    api.GET('/api/attempts/me', { params: { query: { page, limit: RESULTS_PAGE_SIZE } } }),
+  );
+  return { items: data, meta: meta as PageMeta };
+}
+
+/** Full review including correct options: only after submission (409 before). */
+export async function getReview(attemptId: string): Promise<AttemptReview> {
+  return (await unwrap(api.GET('/api/attempts/{id}', { params: { path: { id: attemptId } } })))
+    .data;
 }

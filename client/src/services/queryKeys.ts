@@ -17,6 +17,8 @@ export const queryKeys = {
   },
   attempts: {
     all: ['attempts'] as const,
+    mine: (page: number) => ['attempts', 'mine', { page }] as const,
+    review: (id: string) => ['attempts', 'review', id] as const,
   },
   dashboard: {
     all: ['dashboard'] as const,

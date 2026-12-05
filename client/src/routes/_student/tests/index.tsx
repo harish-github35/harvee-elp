@@ -1,6 +1,6 @@
 import { useQuery } from '@tanstack/react-query';
 import { createFileRoute, Link, useNavigate } from '@tanstack/react-router';
-import { ClipboardList, Play, RotateCcw, Timer } from 'lucide-react';
+import { ClipboardList, Eye, Play, RotateCcw, Timer } from 'lucide-react';
 import { useState } from 'react';
 
 import { ConfirmDialog } from '@/components/common/ConfirmDialog';
@@ -114,7 +114,17 @@ function TestAction({ test, onStart }: { test: StudentTest; onStart: () => void 
     );
   }
   if (test.status === 'submitted') {
-    return <span className="text-sm font-bold text-muted-foreground">Done</span>;
+    return test.attemptId ? (
+      <Link
+        to="/results/$attemptId"
+        params={{ attemptId: test.attemptId }}
+        className={buttonVariants({ variant: 'secondary' })}
+      >
+        <Eye aria-hidden /> View result
+      </Link>
+    ) : (
+      <span className="text-sm font-bold text-muted-foreground">Done</span>
+    );
   }
   return (
     <Button onClick={onStart}>

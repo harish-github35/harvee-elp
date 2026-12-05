@@ -1,6 +1,7 @@
 import { queryOptions, useMutation, useQueryClient } from '@tanstack/react-query';
 import { toast } from 'sonner';
 
+import { getReview, listMyResults } from '@/services/attempts';
 import { getCourse, listCourses } from '@/services/courses';
 import { getStudentDashboard } from '@/services/dashboard';
 import { enroll, listMyEnrollments } from '@/services/enrollments';
@@ -55,3 +56,18 @@ export function useEnroll() {
     },
   });
 }
+
+export const myResultsQuery = (page: number) =>
+  queryOptions({
+    queryKey: queryKeys.attempts.mine(page),
+    queryFn: () => listMyResults(page),
+    refetchOnWindowFocus: 'always',
+  });
+
+/** A submitted attempt never changes, so the review is cached for good. */
+export const reviewQuery = (attemptId: string) =>
+  queryOptions({
+    queryKey: queryKeys.attempts.review(attemptId),
+    queryFn: () => getReview(attemptId),
+    staleTime: Infinity,
+  });
