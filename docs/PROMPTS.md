@@ -676,3 +676,16 @@ start step 6
 ````
 
 **Produced:** Test model with embedded questions (server-generated option ids), admin test CRUD, question add/replace/delete, activate rule (409 with 0 questions), question lock and delete guard once attempts exist (via a new Attempt model), course delete guard now counts tests, OpenAPI entries, and 71 new tests.
+
+---
+
+## Step 7: Taking tests
+
+**Category:** `follow-up`
+**Prompt:**
+
+````text
+start step 7
+````
+
+**Produced:** Student test list, start/resume, autosave, submit (including late submit auto-finalize), pure scoring, `finalizeExpired`, OpenAPI entries, and 49 new tests including the leak guard.

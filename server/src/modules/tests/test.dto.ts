@@ -103,3 +103,16 @@ export function toTestSummaryDto(t: TestDoc): z.infer<typeof testSummarySchema> 
 export function toTestDetailDto(t: TestDoc): z.infer<typeof testDetailSchema> {
   return { ...toTestSummaryDto(t), questions: t.questions.map(toAdminQuestionDto) };
 }
+
+export const studentTestSchema = z
+  .object({
+    id: z.string(),
+    courseId: z.string(),
+    courseTitle: z.string(),
+    title: z.string(),
+    durationMinutes: z.number(),
+    questionCount: z.number(),
+    status: z.enum(['not_started', 'in_progress', 'submitted']),
+    attemptId: z.string().optional(),
+  })
+  .openapi('StudentTest');

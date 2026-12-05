@@ -9,6 +9,7 @@ import {
   type QuestionInput,
   type UpdateTestInput,
 } from './test.dto.js';
+import * as studentTestService from './student-test.service.js';
 import * as testService from './test.service.js';
 
 // validate() guarantees req.valid. All of these routes are admin-only.
@@ -65,4 +66,10 @@ export const replaceQuestion: RequestHandler = async (req, res) => {
 export const removeQuestion: RequestHandler = async (req, res) => {
   await testService.removeQuestion(id(req), questionId(req));
   res.status(204).end();
+};
+
+export const listForStudent: RequestHandler = async (req, res) => {
+  const query = req.valid.query as ListTestsQuery;
+  const { rows, total } = await studentTestService.listStudentTests(req.user!.id as string, query);
+  sendData(res, rows, { page: query.page, limit: query.limit, total });
 };

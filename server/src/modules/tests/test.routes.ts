@@ -12,10 +12,19 @@ import {
   updateTestBodySchema,
 } from './test.dto.js';
 
-/** Admin test management. Mounted at `/api`. (Student routes arrive in Step 7.) */
+/** Test routes: admin management plus the student's list. Mounted at `/api`. */
 export function createTestRouter(): Router {
   const router = Router();
   const admin = [requireAuth, requireRole('admin')];
+
+  // Student: active tests in my enrolled, enabled courses.
+  router.get(
+    '/tests',
+    requireAuth,
+    requireRole('student'),
+    validate({ query: listTestsQuerySchema }),
+    controller.listForStudent,
+  );
 
   router.post(
     '/courses/:id/tests',

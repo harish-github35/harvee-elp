@@ -7,6 +7,7 @@ import {
   questionBodySchema,
   questionDtoSchema,
   questionParamsSchema,
+  studentTestSchema,
   testDetailSchema,
   testIdParamsSchema,
   testSummarySchema,
@@ -190,5 +191,30 @@ registry.registerPath({
     ...adminErrors,
     404: errorResponse('Test or question not found'),
     409: errorResponse('Questions are locked, or it is the last question of an active test'),
+  },
+});
+
+registry.registerPath({
+  method: 'get',
+  path: '/api/tests',
+  summary: 'My tests (student)',
+  description:
+    'Active tests in the courses the student is enrolled in (enabled courses only), each tagged not_started, in_progress or submitted. An expired attempt is finalized first, so it shows as submitted.',
+  tags: ['Taking tests'],
+  security,
+  request: { query: listTestsQuerySchema },
+  responses: {
+    200: {
+      description: 'A page of tests',
+      content: json(
+        z.object({
+          data: z.array(studentTestSchema),
+          meta: z.object({ page: z.number(), limit: z.number(), total: z.number() }),
+        }),
+      ),
+    },
+    400: errorResponse('Invalid query'),
+    401: errorResponse('Not signed in'),
+    403: errorResponse('Not a student'),
   },
 });
