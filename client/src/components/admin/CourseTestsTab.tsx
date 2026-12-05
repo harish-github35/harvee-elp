@@ -31,14 +31,14 @@ export function CourseTestsTab({ courseId }: { courseId: string }) {
           {tests.data.map((t) => (
             <li
               key={t.id}
-              className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border-2 border-border p-4"
+              className="relative flex flex-wrap items-center justify-between gap-3 rounded-2xl border-2 border-border p-4 transition-colors duration-150 hover:border-primary"
             >
               <div className="space-y-1">
                 <h3 className="text-lg">
                   <Link
                     to="/admin/tests/$testId"
                     params={{ testId: t.id }}
-                    className="text-primary-strong underline-offset-4 hover:underline"
+                    className="text-primary-strong underline-offset-4 hover:underline after:absolute after:inset-0 after:rounded-2xl"
                   >
                     {t.title}
                   </Link>

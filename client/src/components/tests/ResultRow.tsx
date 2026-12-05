@@ -7,13 +7,13 @@ import type { ResultItem } from '@/types/api';
 /** One submitted attempt: test, course, score and when. */
 export function ResultRow({ result }: { result: ResultItem }) {
   return (
-    <li className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border-2 border-border p-4">
+    <li className="relative flex flex-wrap items-center justify-between gap-3 rounded-2xl border-2 border-border p-4 transition-colors duration-150 hover:border-primary">
       <div className="min-w-0 space-y-0.5">
         <h3 className="truncate text-lg">
           <Link
             to="/results/$attemptId"
             params={{ attemptId: result.attemptId }}
-            className="underline-offset-4 hover:underline"
+            className="underline-offset-4 hover:underline after:absolute after:inset-0 after:rounded-2xl"
             aria-label={`Review ${result.test.title}`}
           >
             {result.test.title}

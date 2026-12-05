@@ -89,7 +89,7 @@ function RegisterPage() {
         <Link
           to="/login"
           search={{ redirect }}
-          className="font-bold text-primary-strong underline-offset-4 hover:underline"
+          className="inline-flex min-h-11 items-center font-bold text-primary-strong underline-offset-4 hover:underline"
         >
           Sign in
         </Link>

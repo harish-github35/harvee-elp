@@ -67,7 +67,7 @@ function LoginPage() {
         <Link
           to="/register"
           search={{ redirect }}
-          className="font-bold text-primary-strong underline-offset-4 hover:underline"
+          className="inline-flex min-h-11 items-center font-bold text-primary-strong underline-offset-4 hover:underline"
         >
           Create an account
         </Link>

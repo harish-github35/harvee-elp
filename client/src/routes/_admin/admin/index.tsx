@@ -49,7 +49,7 @@ function AdminDashboardPage() {
           </div>
 
           <div className="grid gap-6 lg:grid-cols-2">
-            <section aria-labelledby="enrollments-heading" className="space-y-4">
+            <section aria-labelledby="enrollments-heading" className="min-w-0 space-y-4">
               <h2 id="enrollments-heading">Recent enrollments</h2>
               {dashboard.data.recentEnrollments.length === 0 ? (
                 <EmptyState
@@ -61,7 +61,7 @@ function AdminDashboardPage() {
                   {dashboard.data.recentEnrollments.map((e) => (
                     <li
                       key={e.id}
-                      className="flex flex-wrap items-center justify-between gap-2 p-4"
+                      className="relative flex flex-wrap items-center justify-between gap-2 p-4"
                     >
                       <div className="min-w-0">
                         <p className="truncate font-bold">{e.student.name}</p>
@@ -70,7 +70,7 @@ function AdminDashboardPage() {
                             to="/admin/courses/$courseId"
                             params={{ courseId: e.course.id }}
                             search={{ tab: 'students', page: 1 }}
-                            className="text-primary-strong hover:underline"
+                            className="text-primary-strong hover:underline after:absolute after:inset-0"
                           >
                             {e.course.title}
                           </Link>
@@ -85,7 +85,7 @@ function AdminDashboardPage() {
               )}
             </section>
 
-            <section aria-labelledby="submissions-heading" className="space-y-4">
+            <section aria-labelledby="submissions-heading" className="min-w-0 space-y-4">
               <h2 id="submissions-heading">Recent submissions</h2>
               {dashboard.data.recentSubmissions.length === 0 ? (
                 <EmptyState
@@ -98,7 +98,7 @@ function AdminDashboardPage() {
                   {dashboard.data.recentSubmissions.map((s) => (
                     <li
                       key={s.attemptId}
-                      className="flex flex-wrap items-center justify-between gap-2 p-4"
+                      className="relative flex flex-wrap items-center justify-between gap-2 p-4"
                     >
                       <div className="min-w-0">
                         <p className="truncate font-bold">{s.student.name}</p>
@@ -106,7 +106,7 @@ function AdminDashboardPage() {
                           <Link
                             to="/admin/tests/$testId/attempts"
                             params={{ testId: s.test.id }}
-                            className="text-primary-strong hover:underline"
+                            className="text-primary-strong hover:underline after:absolute after:inset-0"
                           >
                             {s.test.title}
                           </Link>{' '}

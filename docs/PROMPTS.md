@@ -1141,3 +1141,16 @@ start step 12 and run until step 18. commit code after completing each step.
 ````
 
 **Produced:** "New test" dialog on the course Tests tab; `/admin/tests/$testId` builder (details form, Active switch disabled with a reason at 0 questions, question cards with Edit/Delete, add/edit dialog with `useFieldArray` 2 to 6 options and a correct-option radio sent as `correctOptionIndex`, delete test; question-lock and last-question 409s show the server's message); `/admin/tests/$testId/attempts` (status filter, scores, auto-submitted); `/admin` dashboard (counts, recent enrollments and submissions); shadcn dialog and switch.
+
+---
+
+## Step 18: Polish and evidence
+
+**Category:** `testing`
+**Prompt:** (the same single prompt covered steps 12 to 18)
+
+````text
+start step 12 and run until step 18. commit code after completing each step.
+````
+
+**Produced:** Responsive and accessibility pass at 375 px (fixed a 4 px overflow on the admin dashboard; card and row title links now cover the whole card or row, and inline links are at least 44 px high); "Client manual E2E" table (32 rows, all observed) in `docs/TESTING.md`; 21 screenshots in `docs/screenshots/` (1280 px and 375 px); README completed with client setup, the `API_TARGET` proxy setting, client scripts, pages, an API endpoint table, screenshots and known limitations.

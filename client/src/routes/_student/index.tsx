@@ -53,7 +53,7 @@ function StudentDashboardPage() {
               <h2 id="courses-heading">My courses</h2>
               <Link
                 to="/my-courses"
-                className="text-sm font-bold text-primary-strong hover:underline"
+                className="inline-flex min-h-11 items-center text-sm font-bold text-primary-strong hover:underline"
               >
                 View all
               </Link>
@@ -72,12 +72,15 @@ function StudentDashboardPage() {
             ) : (
               <ul className="grid gap-4 md:grid-cols-2">
                 {dashboard.data.courses.map(({ course, progress }) => (
-                  <li key={course.id} className="space-y-3 rounded-2xl border-2 border-border p-4">
+                  <li
+                    key={course.id}
+                    className="relative space-y-3 rounded-2xl border-2 border-border p-4 transition-colors duration-150 hover:border-primary"
+                  >
                     <h3 className="text-lg">
                       <Link
                         to="/courses/$courseId"
                         params={{ courseId: course.id }}
-                        className="underline-offset-4 hover:underline"
+                        className="underline-offset-4 hover:underline after:absolute after:inset-0 after:rounded-2xl"
                       >
                         {course.title}
                       </Link>

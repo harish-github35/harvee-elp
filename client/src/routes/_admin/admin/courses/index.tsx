@@ -139,7 +139,7 @@ function AdminCoursesPage() {
                       <Link
                         to="/admin/courses/$courseId"
                         params={{ courseId: c.id }}
-                        className="text-primary-strong underline-offset-4 hover:underline"
+                        className="inline-flex min-h-11 items-center text-primary-strong underline-offset-4 hover:underline"
                       >
                         {c.title}
                       </Link>

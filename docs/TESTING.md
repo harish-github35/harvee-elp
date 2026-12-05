@@ -1,6 +1,6 @@
 # Testing
 
-Server testing evidence. Every number below was copied from one real run of `npm run test:report`
+Testing evidence for the server (automated) and the client (manual). Every server number below was copied from one real run of `npm run test:report`
 (started 2026-12-05 13:49 local). The raw output is saved next to this file:
 
 - [`test-results/vitest-verbose.txt`](test-results/vitest-verbose.txt): every test name with its result
@@ -23,7 +23,7 @@ npm test              # run everything
 npm run test:report   # run everything and save the evidence in docs/test-results/
 ```
 
-The client has no automated tests (a project decision). Its manual checklist and screenshots are added with the client.
+The client has no automated tests (a project decision). It was tested by hand: see [Client manual E2E](#client-manual-e2e).
 
 ## The PDF's test table, mapped to tests
 
@@ -91,7 +91,48 @@ Also tested, not in the PDF table: progress and dashboards (`progress.test.ts` 6
 - **Routes missing from the OpenAPI document.** The role matrix is driven by the OpenAPI document. A route added to Express but never documented would not be checked. (Adding a documented route without classifying it does fail.)
 - **Real-time behaviour.** Deadlines are tested with stored timestamps, not by waiting. Concurrency (two submits, two enrolls, autosave racing a submit) is tested with simultaneous requests against the real database, which shows the guards work but is not a load test.
 - **Rate limiting under real traffic.** Login/register limiting, its scope, and the autosave exemption are tested. Limits are off in every other test.
-- **The client.** Not built yet.
+- **The client, automatically.** The client is covered only by the manual checklist below. It was run once by hand, so a later change could break a flow without anything failing.
+
+## Client manual E2E
+
+The client has no automated tests (a project decision). Instead, every row below was tried by hand in the browser (Chromium, against `npm run dev` on both sides, with the demo seed). "Actual" is what happened, not what was hoped for. Screenshots are in [`screenshots/`](screenshots/): desktop at 1280 px, mobile at 375 px.
+
+Test accounts: the seeded admin, the demo students from `npm run seed:demo`, and a separate QA student registered through the app.
+
+| ID | Area | Steps | Expected | Actual | Result | Screenshot |
+|---|---|---|---|---|---|---|
+| C01 | Auth | Register with an empty name, a bad email and a short password | Each field shows its own message; nothing is sent | A message shown under each field; no request sent | Pass | |
+| C02 | Auth | Register with an email that already exists | Error on the email field | 409 shown as "Email is already registered" on the email field | Pass | |
+| C03 | Auth | Sign in with a wrong password | One general message that does not say which part was wrong | "Invalid email or password" alert above the form | Pass | [01](screenshots/01-auth-login.png) |
+| C04 | Guards | Signed out, open `/tests` | Sent to sign in, then back to `/tests` | Redirected to `/login?redirect=/tests`; after sign-in landed on `/tests` | Pass | |
+| C05 | Guards | As a student open `/admin`; as an admin open `/` | Each is sent to their own home | Student landed on `/`, admin on `/admin` | Pass | |
+| C06 | Auth | Sign out from the user menu | Session ends, sent to sign in | Toast "Signed out", sent to `/login`; protected pages redirect to sign in | Pass | |
+| C07 | Auth | Reload any signed-in page | Still signed in | Same page shown after reload | Pass | |
+| C08 | Shell | At 375 px open the menu button | Navigation opens in a side sheet | Sheet with all links, current page highlighted, Esc closes it | Pass | [21](screenshots/21-mobile-nav-menu.png) |
+| C09 | Catalogue | Open Courses as a student while one course is disabled | Disabled courses are not listed | Only the 2 enabled courses listed | Pass | [03](screenshots/03-student-catalogue.png) |
+| C10 | Enrolment | Open a course, press Enrol | Enrolled, tests appear | "Enrolled on <date>" shown and the course's tests listed | Pass | [04](screenshots/04-student-course-not-enrolled.png), [05](screenshots/05-student-course-enrolled.png) |
+| C11 | Enrolment | Enrol again from a second tab | Duplicate refused | 409 toast "You are already enrolled in this course" | Pass | |
+| C12 | Catalogue | Open `/courses/<unknown id>` | Not found page | Not found page with a "Go home" link | Pass | |
+| C13 | Test taking | Press Start on a test | Confirm dialog explains the timer first | Dialog with question count, duration and the "keeps running" warning | Pass | [06](screenshots/06-student-start-confirm.png) |
+| C14 | Test taking | Press A to D on the keyboard | Option chosen and saved | Option selected, indicator shows "All answers saved", navigator marks the question | Pass | [07](screenshots/07-student-test-taking.png) |
+| C15 | Test taking | Reload the page mid-test | Answers and remaining time kept | Same answers restored; timer continued from the server deadline | Pass | |
+| C16 | Test taking | Click a nav link mid-test | Asked before leaving | Leave dialog shown; Stay keeps the test open | Pass | |
+| C17 | Test taking | Submit with unanswered questions, double-click Submit | Confirm shows the unanswered count; one submit only | Dialog said how many were unanswered; one POST sent; result card shown | Pass | |
+| C18 | Timer | Take a 1-minute test and wait | Warning near the end, auto-submit at 0 | "30 seconds left" announced; at 0:00 submitted automatically, heading "Time's up, submitted automatically" | Pass | |
+| C19 | Test taking | Open the take page of a test already submitted | Sent to the result | Toast and redirect to `/results/<attemptId>` | Pass | |
+| C20 | Security | Inspect the start and autosave responses in DevTools | No correct answers before submit | No `correctOptionId` (or any `correct*` field) in either response | Pass | |
+| C21 | Results | Open Results, then one result | Scores listed; review marks each question | List with score and date; review shows Correct, Incorrect and No answer with icons and text, and "Your answer / Correct answer" | Pass | [08](screenshots/08-student-results.png), [09](screenshots/09-student-review.png) |
+| C22 | Dashboard | Open the student dashboard | Counts, progress and recent results | Enrolled count, tests submitted, average, per-course progress bar | Pass | [02](screenshots/02-student-dashboard.png) |
+| C23 | Admin courses | Create a course with an existing title; with a `javascript:` thumbnail URL | Both refused on the field | 409 shown on Title; URL refused with "Must be an http or https URL" | Pass | |
+| C24 | Admin courses | Create, edit (add thumbnail), disable, enable | Each saved; list and student catalogue follow | Status badge changed; disabled course vanished from the student catalogue | Pass | [11](screenshots/11-admin-courses-list.png) |
+| C25 | Admin courses | Delete a course that has tests; delete an empty course | First refused, second deleted | 409 toast for the first; the empty course was removed after confirm | Pass | |
+| C26 | Admin courses | Open a course, switch tabs | Tests and enrolled students, with progress | Students tab matched the seed (Alice 2/3, 90% average; Bob 40%) | Pass | [12](screenshots/12-admin-course-detail.png) |
+| C27 | Test builder | New test with 0 questions; add a question with blanks | Cannot activate yet; question form validates | Active switch disabled with the reason shown; field errors for blank text and options | Pass | [13](screenshots/13-admin-test-builder.png) |
+| C28 | Test builder | Delete the last question of an active test; edit a question after students answered | Both refused | 409 toasts for both | Pass | |
+| C29 | Attempts | Open a test's attempts, filter by status | Every student's attempt and score | List with status, dates and score; filter worked | Pass | [14](screenshots/14-admin-test-attempts.png) |
+| C30 | Admin dashboard | Open `/admin` | Counts match the database | 5 students, 4 courses, 7 tests, 8 submitted; auto-submitted attempts marked | Pass | [10](screenshots/10-admin-dashboard.png) |
+| C31 | Responsive | Every page at 375 px | No sideways page scroll | Fine after one fix (the admin dashboard was 4 px too wide; fixed in step 18). The admin course table scrolls inside its own frame | Pass | [20](screenshots/20-mobile-student-dashboard.png), [22](screenshots/22-mobile-catalogue.png), [23](screenshots/23-mobile-test-taking.png), [24](screenshots/24-mobile-review.png), [25](screenshots/25-mobile-admin-dashboard.png), [26](screenshots/26-mobile-admin-courses.png) |
+| C32 | Accessibility | Press Tab on a fresh page; measure every control at 375 px | Skip link first; every control at least 44 px | Skip link appears first. Card and row title links were 19 to 25 px high; fixed in step 18 by making the whole card or row the link. All controls now 44 px or more | Pass | |
 
 ## API testing in Postman
 

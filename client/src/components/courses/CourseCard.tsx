@@ -17,14 +17,14 @@ export function CourseCard({
   children?: ReactNode;
 }) {
   return (
-    <article className="flex flex-col overflow-hidden rounded-2xl border-2 border-border bg-card transition-colors duration-150 hover:border-primary">
+    <article className="relative flex flex-col overflow-hidden rounded-2xl border-2 border-border bg-card transition-colors duration-150 hover:border-primary">
       <CourseThumb url={course.thumbnailUrl} />
       <div className="flex flex-1 flex-col gap-2 p-4">
         <h3 className="text-lg">
           <Link
             to="/courses/$courseId"
             params={{ courseId: course.id }}
-            className="rounded-sm underline-offset-4 hover:underline"
+            className="underline-offset-4 hover:underline after:absolute after:inset-0 after:rounded-2xl"
           >
             {course.title}
           </Link>
