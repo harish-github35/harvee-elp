@@ -1,0 +1,50 @@
+# Settled decisions
+
+These come from the Step 0 grilling and its revision (see [PROMPTS.md](PROMPTS.md)). They override defaults. Read this file before every step. To change a decision, edit this file in the same step and log the prompt.
+
+- **Stack:** TypeScript everywhere. MERN. MongoDB 8 in Docker (compose file only). Server and client run on the machine itself (Node v24.22, Docker 29, Compose v5 are installed). `server/` and `client/` are **independent npm projects** (no workspaces, no shared package). The server is **ESM** (`"type":"module"`, `NodeNext`), runs with `tsx` (no emit build), and is checked with `tsc --noEmit`, plus ESLint and Prettier.
+- **Server layout:** `src/modules/{auth,courses,enrollments,tests,attempts,dashboard}/` each holding `*.routes|controller|service|model|dto.ts`, plus `src/{config,middleware,lib}`. `app.ts` builds the app and `server.ts` connects and listens.
+- **User:** name, email (unique, lowercased), passwordHash (`select:false`), role admin|student. bcrypt cost 12. Password 8–72 characters with a letter and a digit. Login failure is always a generic 401. Public register **always creates a student**; a `role` field in the body is rejected with 400. **The only admin comes from the idempotent seed** (`SEED_ADMIN_*` env vars). There is no create-admin endpoint.
+- **Token:** JWT HS256 in an **httpOnly, SameSite=Strict cookie** (Secure in production). Endpoints are login, logout and `/auth/me`. The middleware loads the user from the database. CSRF is handled by SameSite plus JSON-only mutating routes.
+- **Course:**
+  - Fields: title (unique, case-insensitive), description, **`thumbnailUrl` (optional, http/https URL only; no upload)**, **`status: 'enabled' | 'disabled'`** (default `enabled`), createdBy, timestamps.
+  - The admin toggles it with `PATCH /api/courses/:id/status`.
+  - **Disabled courses are hidden from students everywhere** (catalogue, my courses, tests, start). Enrollments and history stay in the database.
+  - **Delete returns 409 "disable it instead" if the course has any enrollments or tests.**
+- **Enrollment:** unique `(student, course)`. A duplicate returns 409 (caught from the E11000 index error). The student id comes from the JWT. No unenroll. The admin enrolled-students endpoint includes each student's progress.
+- **Progress:** per enrolled course, submitted attempts ÷ active tests, plus the average score. No lessons.
+- **Test:** course ref, title unique within its course, `durationMinutes` 1–180, `isActive` (default false; cannot be activated with 0 questions), embedded questions (each option has an `_id`, 2–6 options, a single `correctOptionId`). **Questions lock (409) once any attempt exists.** Delete is blocked (409) if attempts exist. 1 point per question, no pass mark.
+- **Attempt:** unique `(student, test)`, so one result ever, with **resume only and no retakes**. Status is in_progress|submitted. Fields: `autoSubmitted`, `startedAt`, `expiresAt`, `answers[]`, score, total, percentage. Indexes `(student, test)` unique and **`(status, expiresAt)`**.
+  - **Start:** `POST /tests/:id/start` checks the student is enrolled, the course is enabled and the test is active. A repeat call resumes the same attempt. The response has no answers, plus `expiresAt` and `serverNow`.
+  - **Autosave:** `PUT /attempts/:id/answers` upserts one `{questionId, selectedOptionId}` (checked against the real ids). Allowed while in_progress and `now ≤ expiresAt + 30s`, otherwise 409.
+  - **Submit:** `POST /attempts/:id/submit` with an optional final answers payload. Within the deadline plus grace, it merges the payload into the saved answers, scores on the server, and flips the status atomically (the losing request of two at once gets 409; an already-submitted attempt gets 409). **After the deadline plus grace it does not fail:** it ignores the late payload, finalizes on the saved answers with `autoSubmitted: true`, and returns the result (200).
+  - **`finalizeExpired({ studentId? })`** is one service function. It finds `in_progress` attempts with `expiresAt + 30s < now`, scores their saved answers, and sets `status: 'submitted'` and `autoSubmitted: true`, using atomic per-attempt updates. It is called **scoped to the student** before: the student dashboard, the student test list, results history, start/resume, and single-attempt reads. It is called **for all students** before the admin dashboard and the admin attempts list. No background job.
+- **Leak defense:** student queries project out `correctOptionId`, and responses go through allow-list DTO mappers. A test asserts that no student response before submission contains it. After submission there is a full review including the correct options. The admin lists all attempts per test.
+- **Dashboards:**
+  - Admin: counts (students, courses, tests, submitted attempts, with in-progress shown separately), the 10 most recent enrollments and the 10 most recent submissions.
+  - Student: enrolled (enabled) courses with progress, test counts, average score, and the 5 most recent results.
+  - The student test list shows active tests in enabled, enrolled courses, tagged not_started/in_progress/submitted.
+- **API contract:**
+  - `/api`. Success is `{data, meta?}`. Error is `{error:{code,message,details?}}`.
+  - Status codes: VALIDATION_ERROR 400, UNAUTHENTICATED 401, FORBIDDEN 403, NOT_FOUND 404, CONFLICT 409, RATE_LIMITED 429, INTERNAL_ERROR 500.
+  - Strict Zod validation of body, params and query. One central error handler (Zod/E11000/CastError/invalid JSON). A 500 never leaks a stack trace. Another user's resources return 404. Unknown route: JSON 404.
+- **Security:**
+  - helmet. JSON body limit 100kb.
+  - Rate limits: auth routes 10 requests per 15 minutes per IP, plus a global limit. Both are off in tests.
+  - Mongo `sanitizeFilter`. No HTML sanitizing of input. URLs must be http(s).
+  - A Zod-validated env loader that fails fast at startup. morgan never logs request bodies.
+- **API docs:** OpenAPI **generated from the Zod schemas** (`@asteasolutions/zod-to-openapi`; check that the installed version supports the installed Zod major version). Served with **Scalar UI** at `/api/docs` outside production only, and exported to `docs/openapi.json`. Postman imports `openapi.json`, so there is no hand-written collection. `docs/API.md` is a short overview: the auth flow, the error format, and the business rules.
+- **Testing:**
+  - Server: **Vitest + Supertest** against the real app, using the Docker Mongo 8 test database (`MONGO_URI_TEST`), wiped per test file, run serially. Suites follow the rows of the PDF test table, plus unit tests for scoring, progress and `finalizeExpired`.
+  - **Evidence:** Vitest verbose output and JSON output saved to `docs/test-results/`, summarized in `docs/TESTING.md` (each PDF scenario mapped to its tests and the real results). No Newman, no JUnit.
+  - Client: **no automated tests**, only a manual E2E checklist with screenshots in `docs/TESTING.md`.
+- **Prompt docs:**
+  - `docs/PROMPTS.md` holds every user prompt verbatim, in time order. Each entry is tagged initial / follow-up / debugging / testing, with a step name and a one-line "produced" note. **Step 0 is the grilling session, copied verbatim.**
+  - `docs/ISSUES.md` is written **only by the user**.
+  - No commit hashes. Logging never commits. **Claude never commits or pushes unless asked.** Review findings are never invented.
+- **Constraints the server sets for the client** (client tools are decided later):
+  - The client must use a same-origin **Vite dev proxy for `/api`** to :5000. CORS (`CLIENT_ORIGIN`, credentials) is only a fallback.
+  - The client never touches the token; it restores the session with `/auth/me`.
+  - Forms send JSON.
+  - The test timer uses `expiresAt - serverNow`. The client autosaves each answer, auto-submits at 0, and resumes on reload.
+  - The client defines its own types, from `docs/openapi.json`.

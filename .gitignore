@@ -1,0 +1,21 @@
+# dependencies
+node_modules/
+
+# env / secrets (commit only .env.example)
+.env
+.env.*
+!.env.example
+
+# build / coverage / logs
+dist/
+coverage/
+*.log
+
+# assessment PDFs and personal files never enter the repo
+*.pdf
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
